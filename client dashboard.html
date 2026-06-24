@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vardharma Chambers — Client Documents</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#1A2744; --navy-mid:#243358; --navy-light:#2E4070;
+  --gold:#B8912A; --gold-light:#D4A840; --gold-pale:#F5EDD4;
+  --ivory:#FAF8F3; --cream:#F2EDE0;
+  --ink:#1C1C1A; --ink-mid:#3A3835; --ink-soft:#6B6860;
+  --rule:#D8D2C4; --rule-dark:#C4BBA8; --white:#FFFFFF;
+  --red:#8B2020; --red-pale:#F8EDEC;
+  --green:#1E5C2E; --green-pale:#ECF5EE;
+  --amber:#7A4B0A; --amber-pale:#FDF3E3;
+  --blue:#183A6B; --blue-pale:#EBF1FA;
+  --purple:#3D2070; --purple-pale:#F0EBF9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--ivory);color:var(--ink);font-size:12px;line-height:1.6}
+
+/* LOGIN */
+.login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--navy-mid)}
+.login-card{background:var(--white);border-radius:10px;padding:2.5rem 2rem 2rem;width:100%;max-width:400px;border-top:4px solid var(--gold)}
+.lc-logo{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:1.75rem;padding-bottom:1.5rem;border-bottom:1px solid var(--rule)}
+.lc-emblem{display:flex;flex-direction:column;align-items:center;border:2px solid var(--gold);padding:6px 8px;gap:3px}
+.lc-emblem-vc{font-family:'EB Garamond',serif;font-size:14px;font-weight:600;color:var(--gold);letter-spacing:0.08em;line-height:1}
+.lc-cols{display:flex;align-items:flex-end;gap:2px}
+.lc-col{width:3px;background:var(--gold);border-radius:1px 1px 0 0}
+.lc-colbase{width:20px;height:2px;background:var(--gold)}
+.lc-divider{width:1px;height:46px;background:var(--gold);opacity:0.5}
+.lc-wordmark h1{font-family:'EB Garamond',serif;font-size:24px;font-weight:600;color:var(--gold);letter-spacing:0.12em;line-height:1}
+.lc-wordmark p{font-size:10px;color:var(--ink-soft);letter-spacing:0.28em;font-weight:500;margin-top:2px}
+.lc-subtitle{text-align:center;font-size:11px;color:var(--ink-soft);letter-spacing:0.08em;margin-bottom:1.5rem}
+.lf-label{display:block;font-size:11px;font-weight:600;color:var(--ink-soft);letter-spacing:0.07em;text-transform:uppercase;margin-bottom:5px}
+.lf-input{width:100%;padding:10px 12px;border:1px solid var(--rule-dark);border-radius:5px;font-size:13px;font-family:'Inter',sans-serif;background:var(--ivory);color:var(--ink);outline:none;margin-bottom:14px}
+.lf-input:focus{border-color:var(--gold)}
+.lf-err{font-size:12px;color:var(--red);background:var(--red-pale);padding:8px 12px;border-radius:5px;margin-bottom:12px;display:none}
+.lf-err.show{display:block}
+.btn-signin{width:100%;padding:11px;background:var(--navy);color:var(--gold-light);border:none;border-radius:5px;font-size:13px;font-weight:600;cursor:pointer;letter-spacing:0.04em;font-family:'Inter',sans-serif}
+.btn-signin:hover{background:var(--navy-mid)}
+
+/* HEADER */
+header{background:var(--navy);border-bottom:3px solid var(--gold);padding:0 2rem;position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;height:66px}
+.hd-logo{display:flex;align-items:center;gap:14px}
+.hd-emblem{display:flex;flex-direction:column;align-items:center;border:1.5px solid var(--gold);padding:5px 7px;gap:2px}
+.hd-emblem-vc{font-family:'EB Garamond',serif;font-size:12px;font-weight:600;color:var(--gold);letter-spacing:0.08em;line-height:1}
+.hd-cols{display:flex;align-items:flex-end;gap:2px}
+.hd-col{width:2.5px;background:var(--gold);border-radius:1px 1px 0 0}
+.hd-colbase{width:16px;height:2px;background:var(--gold)}
+.hd-div{width:1px;height:36px;background:rgba(184,145,42,0.4)}
+.hd-text h1{font-family:'EB Garamond',serif;font-size:21px;font-weight:600;color:var(--white);letter-spacing:0.02em;line-height:1.2}
+.hd-text p{font-size:10px;color:var(--gold-light);letter-spacing:0.14em;text-transform:uppercase;font-weight:500}
+.hd-right{display:flex;align-items:center;gap:10px}
+.user-badge{font-size:11px;color:rgba(255,255,255,0.6);padding:4px 12px;border:1px solid rgba(255,255,255,0.15);border-radius:20px}
+.hd-btn{background:transparent;color:rgba(255,255,255,0.65);border:1px solid rgba(255,255,255,0.18);padding:7px 14px;border-radius:4px;font-size:11px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:6px;transition:all 0.15s}
+.hd-btn:hover{color:var(--white);border-color:rgba(255,255,255,0.4)}
+.hd-btn.gold{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:600}
+.hd-btn.gold:hover{background:var(--gold-light)}
+
+/* HERO */
+.hero-band{background:var(--navy-mid);border-bottom:1px solid var(--navy-light);padding:14px 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.hero-title{font-family:'EB Garamond',serif;font-size:15px;color:var(--cream);font-style:italic}
+.stats-row{display:flex;gap:1px;background:rgba(255,255,255,0.07);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.sp{padding:8px 16px;background:rgba(255,255,255,0.05);text-align:center;min-width:88px}
+.sp .sv{font-size:20px;font-weight:600;color:var(--gold-light);font-family:'EB Garamond',serif;line-height:1}
+.sp .sl{font-size:10px;color:rgba(255,255,255,0.45);letter-spacing:0.08em;text-transform:uppercase;margin-top:2px}
+.sp.gc .sv{color:#6EC98A}.sp.rc .sv{color:#E0807E}.sp.ac .sv{color:#93BBF0}.sp.oc .sv{color:#F5BE6A}
+
+/* TOOLBAR */
+.toolbar{background:var(--white);border-bottom:1px solid var(--rule);padding:12px 2rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:66px;z-index:150}
+.search-wrap{position:relative;flex:1;min-width:180px;max-width:280px}
+.search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--ink-soft);fill:none}
+.search-wrap input{width:100%;padding:7px 10px 7px 32px;border:1px solid var(--rule-dark);border-radius:4px;font-size:12px;font-family:'Inter',sans-serif;background:var(--ivory);color:var(--ink);outline:none}
+.search-wrap input:focus{border-color:var(--gold)}
+.tb-select{padding:7px 10px;border:1px solid var(--rule-dark);border-radius:4px;font-size:12px;font-family:'Inter',sans-serif;background:var(--ivory);color:var(--ink-mid);cursor:pointer;outline:none;height:34px}
+.tb-select:focus{border-color:var(--gold)}
+.tb-sep{width:1px;height:22px;background:var(--rule)}
+.view-toggle{display:flex;border:1px solid var(--rule-dark);border-radius:4px;overflow:hidden}
+.vt-btn{background:var(--ivory);border:none;padding:6px 12px;cursor:pointer;font-size:12px;color:var(--ink-soft);font-family:'Inter',sans-serif;transition:background 0.12s}
+.vt-btn.active{background:var(--navy);color:var(--gold-light)}
+.vt-btn:not(.active):hover{background:var(--cream)}
+
+/* MAIN */
+main{padding:1.5rem 2rem 3rem}
+
+/* OVERDUE BAR */
+.notice-bar{background:#FFF8ED;border:1px solid #EDD5A0;border-radius:5px;padding:10px 14px;margin-bottom:1rem;font-size:12px;color:var(--amber);display:flex;align-items:flex-start;gap:8px}
+.notice-bar strong{font-weight:600}
+
+/* YEAR DIVIDER */
+.year-section{margin-bottom:2rem}
+.year-divider{display:flex;align-items:center;gap:12px;margin-bottom:12px;cursor:pointer;user-select:none}
+.year-label{background:var(--navy);color:var(--gold-light);font-size:13px;font-weight:600;padding:5px 18px;border-radius:3px;font-family:'EB Garamond',serif;letter-spacing:0.04em;flex-shrink:0}
+.year-line{flex:1;height:1px;background:var(--rule)}
+.year-meta-text{font-size:11px;color:var(--ink-soft);white-space:nowrap}
+.year-chev{font-size:18px;color:var(--ink-soft);transition:transform 0.2s;flex-shrink:0}
+.year-section.collapsed .year-chev{transform:rotate(-90deg)}
+.year-section.collapsed .year-body{display:none}
+
+/* CLIENT BLOCK */
+.client-block{background:var(--white);border:1px solid var(--rule);border-radius:8px;margin-bottom:14px;overflow:hidden}
+.client-hdr{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;user-select:none;transition:background 0.12s}
+.client-hdr:hover{background:var(--cream)}
+.client-block.collapsed .client-hdr{border-radius:8px}
+.av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;border:1.5px solid transparent}
+.client-info{flex:1;min-width:0}
+.client-name{font-size:15px;font-weight:600;color:var(--navy);font-family:'EB Garamond',serif}
+.client-sub{font-size:11px;color:var(--ink-soft);margin-top:1px}
+.prog-wrap{width:130px;flex-shrink:0}
+.prog-bar{height:4px;background:var(--rule);border-radius:2px;margin-bottom:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:2px}
+.prog-lbl{font-size:10px;color:var(--ink-soft);text-align:right}
+.comp-tag{font-size:10px;font-weight:600;letter-spacing:0.07em;padding:3px 10px;border-radius:20px;text-transform:uppercase;white-space:nowrap}
+.ct-ok{background:var(--green-pale);color:var(--green)}
+.ct-risk{background:var(--amber-pale);color:var(--amber)}
+.ct-bad{background:var(--red-pale);color:var(--red)}
+.ct-na{background:var(--cream);color:var(--ink-soft)}
+.chev-icon{font-size:20px;color:var(--ink-soft);transition:transform 0.2s;flex-shrink:0}
+.client-block.collapsed .chev-icon{transform:rotate(-90deg)}
+
+/* TABLE */
+.tbl-outer{border-top:1px solid var(--rule);overflow-x:auto}
+.client-block.collapsed .tbl-outer{display:none}
+table{width:100%;border-collapse:collapse;min-width:1220px;font-size:12px}
+thead th{background:var(--navy);color:rgba(255,255,255,0.7);font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:9px 12px;text-align:left;white-space:nowrap;border-right:1px solid rgba(255,255,255,0.07)}
+thead th:last-child{border-right:none}
+tbody tr{border-bottom:1px solid var(--rule);transition:background 0.1s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:#FFFDF7}
+tbody tr.ov-row{background:#FFF8F7}
+td{padding:9px 12px;vertical-align:middle;border-right:1px solid var(--rule);font-size:12px;color:var(--ink)}
+td:last-child{border-right:none}
+.doc-name-cell{white-space:normal;min-width:200px;max-width:260px}
+.doc-title{font-weight:600;color:var(--navy);font-size:12px;line-height:1.4}
+.doc-ref{font-size:10px;color:var(--ink-soft);margin-top:2px}
+.type-chip{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:3px;letter-spacing:0.04em;white-space:nowrap}
+.tc-nda{background:var(--purple-pale);color:var(--purple)}
+.tc-contract{background:var(--blue-pale);color:var(--blue)}
+.tc-mou{background:#EEF5FF;color:#1A4A8A}
+.tc-poa{background:#F3EEF9;color:#4A2075}
+.tc-lease{background:var(--amber-pale);color:var(--amber)}
+.tc-compliance{background:var(--green-pale);color:var(--green)}
+.tc-ip{background:#FDF0F8;color:#7A1A5E}
+.tc-other{background:var(--cream);color:var(--ink-mid)}
+.status-badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 9px;border-radius:20px;white-space:nowrap}
+.sb-done{background:var(--green-pale);color:var(--green)}
+.sb-pending{background:var(--amber-pale);color:var(--amber)}
+.sb-expired{background:var(--red-pale);color:var(--red)}
+.sb-review{background:var(--blue-pale);color:var(--blue)}
+.sb-active{background:#E6F7E9;color:#1B5E35}
+.sb-draft{background:var(--cream);color:var(--ink-soft)}
+.date-cell{font-size:12px;color:var(--ink-mid);font-variant-numeric:tabular-nums;white-space:nowrap}
+.date-cell.ov{color:var(--red);font-weight:600}
+.date-cell.soon{color:var(--amber);font-weight:600}
+.dash-cell{color:var(--ink-soft);font-size:13px;text-align:center}
+.notice-pill{display:inline-block;font-size:10px;padding:2px 7px;background:var(--cream);border-radius:3px;color:var(--ink-mid);white-space:nowrap}
+.action-btn{background:none;border:1px solid var(--rule-dark);border-radius:3px;padding:3px 9px;font-size:11px;cursor:pointer;color:var(--navy);transition:all 0.12s;font-family:'Inter',sans-serif;margin-right:4px}
+.action-btn:hover{background:var(--navy);color:white;border-color:var(--navy)}
+.action-btn.del{color:var(--red);border-color:#E0BFBF}
+.action-btn.del:hover{background:var(--red);color:white;border-color:var(--red)}
+.add-row-btn{display:flex;align-items:center;gap:6px;width:100%;padding:9px 14px;background:var(--ivory);border:none;border-top:1px solid var(--rule);cursor:pointer;font-size:11px;color:var(--ink-soft);font-family:'Inter',sans-serif;transition:background 0.12s}
+.add-row-btn:hover{background:var(--gold-pale);color:var(--gold)}
+.prio-u{color:var(--red);font-weight:600}
+.prio-h{color:var(--amber);font-weight:600}
+.prio-n{color:var(--ink-soft)}
+.ov-warn{font-size:10px;color:var(--red);margin-left:3px;font-weight:600}
+
+/* CARD VIEW */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1rem;padding:14px}
+.doc-card{background:var(--white);border:1px solid var(--rule);border-radius:6px;overflow:hidden;transition:border-color 0.15s}
+.doc-card:hover{border-color:var(--gold)}
+.dc-top{padding:12px 14px 10px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.dc-body{padding:10px 14px}
+.dc-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:0.5px solid var(--rule);font-size:11px}
+.dc-row:last-child{border-bottom:none}
+.dc-lbl{color:var(--ink-soft)}
+.dc-val{color:var(--ink-mid);font-weight:500;text-align:right}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,18,40,0.7);z-index:500;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--white);border:1px solid var(--rule);border-radius:8px;width:100%;max-width:720px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.modal-sm{max-width:440px}
+.modal-hd{background:var(--navy);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-radius:8px 8px 0 0;position:sticky;top:0;z-index:10}
+.modal-hd h2{font-family:'EB Garamond',serif;color:var(--white);font-size:19px;font-weight:500}
+.modal-close-btn{background:none;border:none;color:rgba(255,255,255,0.55);cursor:pointer;font-size:22px;line-height:1;padding:0 4px;transition:color 0.12s}
+.modal-close-btn:hover{color:white}
+.modal-bd{padding:1.5rem 1.5rem 1rem;background:var(--white)}
+.form-sec{font-size:11px;font-weight:600;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid var(--rule);padding-bottom:6px;margin:18px 0 12px}
+.form-sec:first-child{margin-top:0}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+.fgrid.t3{grid-template-columns:1fr 1fr 1fr}
+.ffull{grid-column:1/-1}
+.fg label{display:block;font-size:11px;font-weight:600;color:var(--ink-soft);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:5px}
+.fg input,.fg select,.fg textarea{width:100%;padding:8px 10px;border:1px solid var(--rule-dark);border-radius:4px;font-size:12px;font-family:'Inter',sans-serif;background:var(--ivory);color:var(--ink);outline:none;transition:border-color 0.12s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);background:var(--white)}
+.fg textarea{resize:vertical;min-height:62px}
+.modal-ft{padding:14px 1.5rem;border-top:1px solid var(--rule);display:flex;justify-content:flex-end;gap:10px;background:var(--ivory);border-radius:0 0 8px 8px}
+.btn-cancel-modal{background:none;border:1px solid var(--rule-dark);border-radius:4px;padding:7px 16px;font-size:12px;cursor:pointer;color:var(--ink-mid);font-family:'Inter',sans-serif}
+.btn-cancel-modal:hover{background:var(--cream)}
+.btn-save-modal{background:var(--navy);color:var(--gold-light);border:none;border-radius:4px;padding:7px 18px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
+.btn-save-modal:hover{background:var(--navy-mid)}
+
+/* UPLOAD ZONE */
+.upload-zone{border:2px dashed var(--rule-dark);border-radius:8px;padding:20px 16px;text-align:center;cursor:pointer;transition:all 0.15s;background:var(--ivory)}
+.upload-zone:hover{border-color:var(--gold);background:var(--gold-pale)}
+.upload-zone.dragover{border-color:var(--gold);background:var(--gold-pale)}
+.upload-zone.has-file{border-style:solid;border-color:var(--green);background:var(--green-pale)}
+.uz-icon{font-size:26px;margin-bottom:6px}
+.uz-text{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:4px}
+.uz-hint{font-size:11px;color:var(--ink-soft);line-height:1.5}
+.uz-status{font-size:11px;margin-top:8px;padding:0;line-height:1.5}
+.uz-status.show{padding:8px 12px;border-radius:5px;margin-top:10px}
+.uz-status.working{background:var(--blue-pale);color:var(--blue);display:block}
+.uz-status.done{background:var(--green-pale);color:var(--green);display:block}
+.uz-status.warn{background:var(--amber-pale);color:var(--amber);display:block}
+.uz-filechip{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1px solid var(--rule-dark);border-radius:20px;padding:4px 12px;font-size:11px;color:var(--ink-mid);margin-top:8px}
+.uz-filechip button{background:none;border:none;color:var(--red);cursor:pointer;font-size:14px;line-height:1;padding:0}
+.autofilled{animation:flashfill 1.2s ease}
+@keyframes flashfill{0%{background:var(--gold-pale)}100%{background:var(--white)}}
+
+/* PW */
+.pw-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--rule)}
+.pw-row:last-child{border-bottom:none}
+.pw-name{font-size:13px;font-weight:600;color:var(--ink)}
+.pw-role{font-size:11px;color:var(--ink-soft);margin-top:2px}
+.pw-chg-btn{font-size:11px;background:var(--ivory);border:1px solid var(--rule-dark);border-radius:3px;padding:5px 12px;cursor:pointer;color:var(--navy);font-family:'Inter',sans-serif}
+.pw-chg-btn:hover{background:var(--navy);color:var(--gold-light);border-color:var(--navy)}
+.pw-form{display:none;margin-top:8px;padding:12px;background:var(--ivory);border-radius:5px;border:1px solid var(--rule)}
+.pw-form.open{display:block}
+.pw-form input{width:100%;padding:8px 10px;border:1px solid var(--rule-dark);border-radius:4px;font-size:12px;font-family:'Inter',sans-serif;background:var(--white);color:var(--ink);outline:none;margin-bottom:7px}
+.pw-form input:focus{border-color:var(--gold)}
+.pw-form-btns{display:flex;gap:8px}
+.pw-form-save{background:var(--navy);color:var(--gold-light);border:none;border-radius:4px;padding:6px 14px;font-size:11px;cursor:pointer;font-family:'Inter',sans-serif}
+.pw-form-save:hover{background:var(--navy-mid)}
+.pw-form-cancel{background:none;border:1px solid var(--rule-dark);border-radius:4px;padding:6px 12px;font-size:11px;cursor:pointer;color:var(--ink-soft);font-family:'Inter',sans-serif}
+.pw-err-msg{font-size:11px;color:var(--red);background:var(--red-pale);padding:5px 8px;border-radius:4px;margin-bottom:7px;display:none}
+.pw-err-msg.show{display:block}
+
+/* EMPTY */
+.empty-state{padding:20px;text-align:center;color:var(--ink-soft);font-size:12px;font-style:italic}
+
+/* TOAST */
+.toast-bar{position:fixed;bottom:24px;right:24px;background:var(--navy);color:white;border-left:3px solid var(--gold);padding:12px 18px;border-radius:4px;font-size:12px;z-index:999;opacity:0;transform:translateY(10px);transition:opacity 0.25s,transform 0.25s;pointer-events:none;font-family:'Inter',sans-serif}
+.toast-bar.show{opacity:1;transform:translateY(0)}
+
+/* FOOTER */
+footer{background:var(--navy);border-top:2px solid var(--gold);padding:18px 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer p{font-size:11px;color:rgba(255,255,255,0.35)}
+footer span{font-size:11px;color:var(--gold-light);font-family:'EB Garamond',serif;font-style:italic}
+
+@media print{.toolbar,.hd-right,.action-btn,.add-row-btn,.del-client-btn,.toast-bar{display:none!important}header{position:static;border-bottom:2px solid #B8912A;padding:10px 1.5rem}.hd-text p{display:block}.hero-band{position:static}.year-section.collapsed .year-body,.client-block.collapsed .tbl-outer{display:block!important}.client-block.collapsed .chev-icon,.year-section.collapsed .year-chev{display:none}body{font-size:10px;background:#fff}table{min-width:unset;page-break-inside:auto}tr{page-break-inside:avoid}.client-block{border:1px solid #ccc;margin-bottom:10px;page-break-inside:avoid}main{padding:0.5rem 1rem}footer{position:static;padding:10px 1rem}}
+@media(max-width:768px){header{padding:0 1rem}main{padding:1rem}.toolbar{padding:10px 1rem}.hero-band{padding:12px 1rem}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="lc-logo">
+      <div class="lc-emblem">
+        <div class="lc-emblem-vc">VC</div>
+        <div class="lc-cols">
+          <div class="lc-col" style="height:10px"></div>
+          <div class="lc-col" style="height:14px"></div>
+          <div class="lc-col" style="height:12px"></div>
+          <div class="lc-col" style="height:14px"></div>
+          <div class="lc-col" style="height:10px"></div>
+        </div>
+        <div class="lc-colbase"></div>
+      </div>
+      <div class="lc-divider"></div>
+      <div class="lc-wordmark">
+        <h1>VARDHARMA</h1>
+        <p>CHAMBERS</p>
+      </div>
+    </div>
+    <div class="lc-subtitle">Client Document Portal</div>
+    <div class="lf-err" id="loginErr">Incorrect username or password.</div>
+    <label class="lf-label">Username</label>
+    <input class="lf-input" type="text" id="loginUser" placeholder="Enter your username" autocomplete="username">
+    <label class="lf-label">Password</label>
+    <input class="lf-input" type="password" id="loginPass" placeholder="Enter your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="btn-signin" onclick="doLogin()">&#128274; Sign in to portal</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appScreen" style="display:none">
+  <header>
+    <div class="hd-logo">
+      <div class="hd-emblem">
+        <div class="hd-emblem-vc">VC</div>
+        <div class="hd-cols">
+          <div class="hd-col" style="height:7px"></div>
+          <div class="hd-col" style="height:10px"></div>
+          <div class="hd-col" style="height:8px"></div>
+          <div class="hd-col" style="height:10px"></div>
+          <div class="hd-col" style="height:7px"></div>
+        </div>
+        <div class="hd-colbase"></div>
+      </div>
+      <div class="hd-div"></div>
+      <div class="hd-text">
+        <h1>Vardharma Chambers</h1>
+        <p>Legal Document Management System</p>
+      </div>
+    </div>
+    <div class="hd-right">
+      <span class="user-badge" id="userBadge">&#128100; —</span>
+      <button class="hd-btn" onclick="openPwModal()">&#128273; Change Password</button>
+      <button class="hd-btn" onclick="doPrint()">&#128438; Print / Export</button>
+      <button class="hd-btn gold" id="btnAddClient" onclick="openAddClientModal()">+ Add Client</button>
+      <button class="hd-btn" onclick="doLogout()" style="border-color:rgba(255,100,100,0.4);color:rgba(255,180,180,0.85)">&#10148; Sign Out</button>
+    </div>
+  </header>
+
+  <div class="hero-band">
+    <span class="hero-title" id="heroTitle">Active matter register</span>
+    <div class="stats-row" id="statsRow"></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search clients, documents..." oninput="renderAll()">
+    </div>
+    <select class="tb-select" id="filterYear" onchange="renderAll()"><option value="">All years</option></select>
+    <select class="tb-select" id="filterStatus" onchange="renderAll()">
+      <option value="">All statuses</option>
+      <option>Completed</option><option>Active</option><option>Pending</option>
+      <option>Under review</option><option>Expired</option><option>Draft</option>
+    </select>
+    <select class="tb-select" id="filterType" onchange="renderAll()">
+      <option value="">All doc types</option>
+      <option>NDA</option><option>Contract</option><option>MoU</option>
+      <option>Power of Attorney</option><option>Lease Agreement</option>
+      <option>Compliance</option><option>IP Assignment</option><option>Other</option>
+    </select>
+    <select class="tb-select" id="filterComp" onchange="renderAll()">
+      <option value="">All compliance</option>
+      <option>Compliant</option><option>At risk</option><option>Non-compliant</option><option>N/A</option>
+    </select>
+    <button class="hd-btn" onclick="openAddYearModal()" style="border-color:rgba(184,145,42,0.5);color:rgba(212,168,64,0.9);white-space:nowrap">+ Add FY</button>
+    <div class="tb-sep"></div>
+    <div class="view-toggle">
+      <button class="vt-btn active" id="vt-table" onclick="setView('table')">&#9776; Table</button>
+      <button class="vt-btn" id="vt-card" onclick="setView('card')">&#9707; Cards</button>
+    </div>
+    <button class="hd-btn gold" id="btnAddDoc" onclick="openAddDocModal(null,null)" style="margin-left:auto">+ Add Document</button>
+  </div>
+
+  <main id="mainArea"></main>
+  <footer>
+    <p>Vardharma Chambers &copy; 2025&#8211;26 &nbsp;|&nbsp; Confidential &#8212; For internal use only</p>
+    <span>Dharmo Rakshati Rakshitah</span>
+  </footer>
+</div>
+
+<!-- TOAST -->
+<div class="toast-bar" id="toastBar"></div>
+
+<!-- DOC MODAL -->
+<div class="modal-overlay" id="docModal">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <h2 id="docModalTitle">Add Document</h2>
+      <button class="modal-close-btn" onclick="closeDocModal()">&#10005;</button>
+    </div>
+    <div class="modal-bd">
+
+      <div class="form-sec">Upload &amp; Auto-fill</div>
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fd-file').click()">
+        <input type="file" id="fd-file" style="display:none" onchange="handleFileUpload(event)">
+        <div class="uz-icon">&#128206;</div>
+        <div class="uz-text" id="uzText">Click to upload a document (PDF, Word, or any file)</div>
+        <div class="uz-hint">Dates auto-calculate from what you enter. PDF / Word / text files are also scanned to auto-fill clauses where detected.</div>
+      </div>
+      <div id="uzStatus" class="uz-status"></div>
+
+      <div class="form-sec">Document Identity</div>
+      <div class="fgrid">
+        <div class="fg ffull"><label>Document title *</label><input type="text" id="fd-title" placeholder="e.g. Non-Disclosure Agreement"></div>
+        <div class="fg"><label>Document type</label><select id="fd-type"><option>NDA</option><option>Contract</option><option>MoU</option><option>Power of Attorney</option><option>Lease Agreement</option><option>Compliance</option><option>IP Assignment</option><option>Other</option></select></div>
+        <div class="fg"><label>Reference / Matter no.</label><input type="text" id="fd-ref" placeholder="e.g. VC/2025/NDA-007"></div>
+        <div class="fg"><label>Client</label><select id="fd-client"></select></div>
+        <div class="fg"><label>Financial year</label><select id="fd-year"><option>2023-24</option><option>2024-25</option><option selected>2025-26</option><option>2026-27</option></select></div>
+        <div class="fg"><label>Counter-party</label><input type="text" id="fd-counterparty" placeholder="e.g. ABC Pvt. Ltd."></div>
+        <div class="fg"><label>Counter-party reg. no.</label><input type="text" id="fd-counterpartyreg" placeholder="e.g. CIN / PAN / GSTIN"></div>
+        <div class="fg"><label>Authorised signatory</label><input type="text" id="fd-signatory" placeholder="e.g. Mr. Raj Kumar, Director"></div>
+        <div class="fg"><label>Assigned advocate</label><input type="text" id="fd-advocate" placeholder="e.g. Adv. R. Mehta"></div>
+      </div>
+
+      <div class="form-sec">Status &amp; Compliance</div>
+      <div class="fgrid t3">
+        <div class="fg"><label>Status</label><select id="fd-status"><option>Pending</option><option>Draft</option><option>Under review</option><option>Active</option><option>Completed</option><option>Expired</option></select></div>
+        <div class="fg"><label>Compliance</label><select id="fd-compliance"><option>N/A</option><option>Compliant</option><option>At risk</option><option>Non-compliant</option></select></div>
+        <div class="fg"><label>Priority</label><select id="fd-priority"><option>Normal</option><option>High</option><option>Urgent</option><option>Low</option></select></div>
+      </div>
+
+      <div class="form-sec">Key Dates</div>
+      <div class="fgrid t3">
+        <div class="fg"><label>Issued date</label><input type="date" id="fd-issued"></div>
+        <div class="fg"><label>Signed / Executed date</label><input type="date" id="fd-signed"></div>
+        <div class="fg"><label>Effective date</label><input type="date" id="fd-effective"></div>
+        <div class="fg"><label>Expiry / Deadline</label><input type="date" id="fd-expiry"></div>
+        <div class="fg"><label>Renewal date</label><input type="date" id="fd-renewal"></div>
+        <div class="fg"><label>Last reviewed</label><input type="date" id="fd-reviewed"></div>
+        <div class="fg"><label>Grace period end date</label><input type="date" id="fd-gracedate"></div>
+        <div class="fg"><label>Cure period end date</label><input type="date" id="fd-curedate"></div>
+        <div class="fg"><label>Escalation date</label><input type="date" id="fd-escalationdate"></div>
+        <div class="fg"><label>Lock-in period end date</label><input type="date" id="fd-lockindate"></div>
+        <div class="fg"><label>Next milestone date</label><input type="date" id="fd-milestonedate"></div>
+        <div class="fg"><label>Next payment due date</label><input type="date" id="fd-paymentdate"></div>
+      </div>
+
+      <div class="form-sec">Notice &amp; Renewal</div>
+      <div class="fgrid t3">
+        <div class="fg"><label>Notice date</label><input type="date" id="fd-noticedate"></div>
+        <div class="fg"><label>Notice period</label><input type="text" id="fd-noticeperiod" placeholder="e.g. 30 days"></div>
+        <div class="fg"><label>Auto-renewal</label><select id="fd-autorenewal"><option value="">— Select —</option><option>Yes</option><option>No</option></select></div>
+        <div class="fg"><label>Auto-renewal opt-out window</label><input type="text" id="fd-optoutwindow" placeholder="e.g. 60 days before expiry"></div>
+        <div class="fg"><label>Renewal terms</label><select id="fd-renewalterms"><option value="">— Select —</option><option>Same terms</option><option>Renegotiated</option><option>CPI-linked escalation</option></select></div>
+        <div class="fg"><label>Minimum term / Lock-in</label><input type="text" id="fd-lockin" placeholder="e.g. 12 months"></div>
+      </div>
+
+      <div class="form-sec">Financial &amp; Commercial</div>
+      <div class="fgrid t3">
+        <div class="fg"><label>Contract value (TCV)</label><input type="text" id="fd-tcv" placeholder="e.g. ₹25,00,000"></div>
+        <div class="fg"><label>Currency</label><input type="text" id="fd-currency" placeholder="e.g. INR / USD"></div>
+        <div class="fg"><label>Payment terms</label><input type="text" id="fd-paymentterms" placeholder="e.g. Net 30 / Milestone-based"></div>
+        <div class="fg"><label>Payment frequency</label><select id="fd-paymentfreq"><option value="">— Select —</option><option>One-time</option><option>Monthly</option><option>Quarterly</option><option>Half-yearly</option><option>Annually</option><option>Milestone-based</option></select></div>
+        <div class="fg"><label>Retainer amount</label><input type="text" id="fd-retainer" placeholder="e.g. ₹50,000 / month"></div>
+        <div class="fg"><label>Security deposit</label><input type="text" id="fd-securitydeposit" placeholder="e.g. ₹2,00,000"></div>
+        <div class="fg"><label>Liability cap</label><input type="text" id="fd-liabilitycap" placeholder="e.g. ₹10,00,000 or 6 months fees"></div>
+        <div class="fg"><label>Liquidated damages</label><input type="text" id="fd-liquidateddamages" placeholder="e.g. 2% per week of delay"></div>
+        <div class="fg"><label>Late payment interest</label><input type="text" id="fd-latepaymentinterest" placeholder="e.g. 18% p.a."></div>
+        <div class="fg"><label>Revenue share / Royalty %</label><input type="text" id="fd-revshare" placeholder="e.g. 10% of net revenue"></div>
+        <div class="fg"><label>Price escalation clause</label><input type="text" id="fd-priceescalation" placeholder="e.g. CPI + 3% annually"></div>
+        <div class="fg"><label>Performance bond / Guarantee</label><input type="text" id="fd-performancebond" placeholder="e.g. Bank guarantee of ₹5L"></div>
+      </div>
+
+      <div class="form-sec">Confidentiality &amp; IP</div>
+      <div class="fgrid t3">
+        <div class="fg"><label>NDA type</label><select id="fd-ndatype"><option value="">— Select —</option><option>Mutual</option><option>One-way (disclosing)</option><option>One-way (receiving)</option><option>N/A</option></select></div>
+        <div class="fg"><label>Confidentiality duration</label><input type="text" id="fd-confidentialityduration" placeholder="e.g. 3 years / Perpetual"></div>
+        <div class="fg"><label>Confidentiality survives termination</label><select id="fd-confidentialitysurvives"><option value="">— Select —</option><option>Yes</option><option>No</option><option>N/A</option></select></div>
+        <div class="fg"><label>IP ownership</label><select id="fd-ipownership"><option value="">— Select —</option><option>Client</option><option>Counter-party</option><option>Joint</option><option>Assigned to company</option><option>Licensed only</option><option>N/A</option></select></div>
+        <div class="fg"><label>Non-compete clause</label><select id="fd-noncompete"><option value="">— Select —</option><option>Yes</option><option>No</option></select></div>
+        <div class="fg"><label>Non-compete scope &amp; duration</label><input type="text" id="fd-noncompetescope" placeholder="e.g. India, 2 years post-termination"></div>
+        <div class="fg"><label>Non-solicitation clause</label><select id="fd-nonsolicitation"><option value="">— Select —</option><option>Yes — Employees</option><option>Yes — Clients</option><option>Yes — Both</option><option>No</option></select></div>
+        <div class="fg"><label>Data protection obligation</label><select id="fd-dataprotection"><option value="">— Select —</option><option>PDPB / DPDPA</option><option>GDPR</option><option>Both</option><option>Contractual only</option><option>N/A</option></select></div>
+        <div class="fg"><label>Return / destruction of data</label><select id="fd-datareturn"><option value="">— Select —</option><option>Return on termination</option><option>Destroy on termination</option><option>Both options</option><option>N/A</option></select></div>
+      </div>
+
+      <div class="form-sec">Termination</div>
+      <div class="fgrid t3">
+        <div class="fg"><label>Termination for convenience</label><select id="fd-termconvenience"><option value="">— Select —</option><option>Yes — either party</option><option>Yes — client only</option><option>Yes — counter-party only</option><option>No</option></select></div>
+        <div class="fg"><label>Termination for cause</label><select id="fd-termcause"><option value="">— Select —</option><option>Yes — with cure period</option><option>Yes — immediate</option><option>No</option></select></div>
+        <div class="fg"><label>Cure period</label><input type="text" id="fd-cureperiod" placeholder="e.g. 30 days after notice"></div>
+        <div class="fg"><label>Termination for insolvency</label><select id="fd-terminsolvency"><option value="">— Select —</option><option>Yes</option><option>No</option></select></div>
+        <div class="fg"><label>Change of control clause</label><select id="fd-changeofcontrol"><option value="">— Select —</option><option>Notify only</option><option>Consent required</option><option>Right to terminate</option><option>No</option></select></div>
+        <div class="fg"><label>Exit / Transition assistance</label><input type="text" id="fd-exitassistance" placeholder="e.g. 90-day handover period"></div>
+        <div class="fg"><label>Survival clauses</label><input type="text" id="fd-survivalclauses" placeholder="e.g. Confidentiality, IP, Indemnity"></div>
+      </div>
+
+      <div class="form-sec">Obligations &amp; SLA</div>
+      <div class="fgrid t3">
+        <div class="fg"><label>SLA / KPI terms</label><input type="text" id="fd-sla" placeholder="e.g. 99.9% uptime / 4hr response"></div>
+        <div class="fg"><label>Reporting obligations</label><input type="text" id="fd-reporting" placeholder="e.g. Monthly report by 5th"></div>
+        <div class="fg"><label>Audit rights</label><select id="fd-auditrights"><option value="">— Select —</option><option>Yes</option><option>No</option></select></div>
+        <div class="fg"><label>Insurance obligation</label><input type="text" id="fd-insurance" placeholder="e.g. PI insurance min. ₹50L"></div>
+        <div class="fg"><label>Subcontracting</label><select id="fd-subcontracting"><option value="">— Select —</option><option>Permitted</option><option>Permitted with consent</option><option>Not permitted</option><option>N/A</option></select></div>
+        <div class="fg"><label>Assignment of contract</label><select id="fd-assignment"><option value="">— Select —</option><option>Assignable freely</option><option>Assignable with consent</option><option>Non-assignable</option></select></div>
+      </div>
+
+      <div class="form-sec">Governing Law, Dispute &amp; Regulatory</div>
+      <div class="fgrid t3">
+        <div class="fg"><label>Governing law</label><input type="text" id="fd-law" placeholder="e.g. Laws of India"></div>
+        <div class="fg"><label>Jurisdiction</label><input type="text" id="fd-jurisdiction" placeholder="e.g. Delhi High Court"></div>
+        <div class="fg"><label>Dispute resolution</label><select id="fd-disputeresolution"><option value="">— Select —</option><option>Negotiation only</option><option>Mediation</option><option>Arbitration</option><option>Litigation</option><option>Negotiation → Arbitration</option><option>Negotiation → Mediation → Arbitration</option></select></div>
+        <div class="fg"><label>Arbitration institution</label><input type="text" id="fd-arbitrationinstitution" placeholder="e.g. ICC / SIAC / DIAC / Ad hoc"></div>
+        <div class="fg"><label>Arbitration seat</label><input type="text" id="fd-arbitrationseat" placeholder="e.g. New Delhi / Singapore"></div>
+        <div class="fg"><label>No. of arbitrators</label><select id="fd-arbitratorcount"><option value="">— Select —</option><option>1</option><option>3</option></select></div>
+        <div class="fg"><label>Force majeure clause</label><select id="fd-forcemajeure"><option value="">— Select —</option><option>Yes</option><option>No</option></select></div>
+        <div class="fg"><label>Anti-bribery / ABAC clause</label><select id="fd-antibribery"><option value="">— Select —</option><option>Yes</option><option>No</option></select></div>
+        <div class="fg"><label>Applicable statutes</label><input type="text" id="fd-statutes" placeholder="e.g. Companies Act, FEMA, GST"></div>
+        <div class="fg"><label>Regulatory approvals required</label><input type="text" id="fd-regulatoryapprovals" placeholder="e.g. RBI, SEBI, DGFT, MCA"></div>
+        <div class="fg"><label>Limitation period for claims</label><input type="text" id="fd-limitationperiod" placeholder="e.g. 3 years from breach"></div>
+      </div>
+
+      <div class="form-sec">Notes &amp; Observations</div>
+      <div class="fgrid"><div class="fg ffull"><label>Remarks</label><textarea id="fd-notes" placeholder="Any pending actions, context, or observations..."></textarea></div></div>
+
+    </div>
+    <div class="modal-ft">
+      <button class="btn-cancel-modal" onclick="closeDocModal()">Cancel</button>
+      <button class="btn-save-modal" onclick="saveDoc()">Save Document</button>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENT MODAL -->
+<div class="modal-overlay" id="clientModal">
+  <div class="modal-box modal-sm">
+    <div class="modal-hd"><h2 id="clientModalTitle">Add Client</h2><button class="modal-close-btn" onclick="closeClientModal()">&#10005;</button></div>
+    <div class="modal-bd">
+      <div class="fgrid">
+        <div class="fg ffull"><label>Client / Entity name *</label><input type="text" id="fc-name" placeholder="e.g. Arjun Sharma"></div>
+        <div class="fg ffull"><label>Entity type</label><input type="text" id="fc-type" placeholder="e.g. Pvt. Ltd., LLP, Individual..."></div>
+        <div class="fg"><label>Matter reference</label><input type="text" id="fc-ref" placeholder="e.g. VC/2025/C-011"></div>
+        <div class="fg"><label>Lead advocate</label><input type="text" id="fc-adv" placeholder="e.g. Adv. K. Nair"></div>
+        <div class="fg ffull"><label>Financial year</label><select id="fc-year"><option>2023-24</option><option>2024-25</option><option selected>2025-26</option><option>2026-27</option></select></div>
+      </div>
+    </div>
+    <div class="modal-ft"><button class="btn-cancel-modal" onclick="closeClientModal()">Cancel</button><button class="btn-save-modal" onclick="saveClient()">Add Client</button></div>
+  </div>
+</div>
+
+<!-- ADD FINANCIAL YEAR MODAL -->
+<div class="modal-overlay" id="fyModal">
+  <div class="modal-box modal-sm">
+    <div class="modal-hd"><h2>Add Financial Year</h2><button class="modal-close-btn" onclick="closeFyModal()">&#10005;</button></div>
+    <div class="modal-bd">
+      <p style="font-size:12px;color:var(--ink-soft);margin-bottom:16px">Add a new financial year to organise clients and documents. Format: <strong>YYYY-YY</strong> (e.g. 2026-27).</p>
+      <div style="margin-bottom:12px">
+        <label class="lf-label" style="font-size:11px;font-weight:600;color:var(--ink-soft);letter-spacing:0.07em;text-transform:uppercase;margin-bottom:6px;display:block">Financial year *</label>
+        <input type="text" id="fy-input" placeholder="e.g. 2026-27" style="width:100%;padding:9px 12px;border:1px solid var(--rule-dark);border-radius:4px;font-size:13px;font-family:'Inter',sans-serif;background:var(--ivory);color:var(--ink);outline:none">
+      </div>
+      <div id="fy-err" style="font-size:12px;color:var(--red);background:var(--red-pale);padding:7px 10px;border-radius:4px;margin-bottom:8px;display:none"></div>
+      <p style="font-size:11px;color:var(--ink-soft);margin-top:4px">Existing financial years:</p>
+      <div id="fy-existing" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px"></div>
+    </div>
+    <div class="modal-ft"><button class="btn-cancel-modal" onclick="closeFyModal()">Cancel</button><button class="btn-save-modal" onclick="saveFy()">Add Year</button></div>
+  </div>
+</div>
+
+<!-- PASSWORD MODAL -->
+<div class="modal-overlay" id="pwModal">
+  <div class="modal-box modal-sm">
+    <div class="modal-hd"><h2>Manage Passwords</h2><button class="modal-close-btn" onclick="closePwModal()">&#10005;</button></div>
+    <div class="modal-bd">
+      <p style="font-size:12px;color:var(--ink-soft);margin-bottom:14px">Admin can change all accounts. Legal team can only change their own password.</p>
+      <div id="pwUserList"></div>
+    </div>
+    <div class="modal-ft"><button class="btn-cancel-modal" onclick="closePwModal()">Close</button></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script>
+if(window.pdfjsLib){ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; }
+</script>
+<script>
+// ── CREDENTIALS ──────────────────────────────────────────────────────
+const CREDS_KEY = 'vc_creds_v1';
+const DATA_KEY  = 'vc_data_v3';
+
+const DEFAULT_CREDS = {
+  'vardharma.admin': {pass:'VC@2025#Admin', role:'admin',  label:'Admin'},
+  'legalteam':       {pass:'VC@2025#Legal', role:'legal',  label:'Legal Team'},
+  'vcviewer':        {pass:'VC@2025#View',  role:'viewer', label:'Viewer'}
+};
+
+let CREDS = {};
+let CLIENTS = [];
+let currentUser = null, currentRole = null;
+let currentView = 'table';
+let openYears   = new Set(['2025-26','2024-25','2023-24']);
+let openClients = new Set();
+let editDocId   = null, editDocClientId = null;
+let attachedFile = null; // {name, type, size, dataUrl} for the doc being added/edited
+
+// ── STORAGE ───────────────────────────────────────────────────────────
+function lsGet(k){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){return null;} }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+function loadCreds(){ return lsGet(CREDS_KEY) || JSON.parse(JSON.stringify(DEFAULT_CREDS)); }
+function saveCreds(){ lsSet(CREDS_KEY, CREDS); }
+function loadData(){  return lsGet(DATA_KEY) || getDefaultData(); }
+function saveData(){
+  try{
+    localStorage.setItem(DATA_KEY, JSON.stringify(CLIENTS));
+  }catch(e){
+    // Most likely the storage quota was exceeded by large attached files.
+    if(typeof showToast==='function'){
+      showToast('⚠ Storage full — large attached files may not be saved. Record kept for this session only.');
+    }
+    console.warn('saveData quota error:',e);
+  }
+}
+
+// ── HELPERS ───────────────────────────────────────────────────────────
+const AV = [
+  {bg:'#E6F1FB',c:'#183A6B',b:'#B5D4F4'},{bg:'#E1F5EE',c:'#085041',b:'#9FE1CB'},
+  {bg:'#FAECE7',c:'#712B13',b:'#F5C4B3'},{bg:'#EEEDFE',c:'#3C3489',b:'#CECBF6'},
+  {bg:'#FAEEDA',c:'#633806',b:'#FAC775'},{bg:'#EAF3DE',c:'#27500A',b:'#C0DD97'},
+  {bg:'#FBEAF0',c:'#72243E',b:'#F4C0D1'},{bg:'#F1EFE8',c:'#444441',b:'#D3D1C7'},
+  {bg:'#FCEBEB',c:'#791F1F',b:'#F7C1C1'},{bg:'#E6F1FB',c:'#042C53',b:'#85B7EB'}
+];
+
+function initials(n){ return n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(); }
+function avStyle(i){ const a=AV[i%AV.length]; return 'background:'+a.bg+';color:'+a.c+';border-color:'+a.b; }
+function fmtD(d){ if(!d)return '&#8212;'; const dt=new Date(d+'T00:00:00'); return dt.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'2-digit'}); }
+function todayStr(){ return new Date().toISOString().split('T')[0]; }
+function isOv(d,s){ if(!d||s==='Completed'||s==='Expired')return false; return d<todayStr(); }
+function dLeft(d){ if(!d)return null; return Math.round((new Date(d+'T00:00:00')-new Date())/86400000); }
+function pct(docs){ if(!docs.length)return 0; const done=docs.filter(d=>d.status==='Completed'||d.status==='Active').length; return Math.round(done/docs.length*100); }
+function pcColor(p){ return p>=80?'#1E5C2E':p>=40?'#7A4B0A':'#8B2020'; }
+
+function typeChip(t){
+  const m={NDA:'tc-nda',Contract:'tc-contract',MoU:'tc-mou','Power of Attorney':'tc-poa','Lease Agreement':'tc-lease',Compliance:'tc-compliance','IP Assignment':'tc-ip'};
+  return '<span class="type-chip '+(m[t]||'tc-other')+'">'+t+'</span>';
+}
+function statusBadge(s){
+  const m={Completed:'sb-done',Pending:'sb-pending',Expired:'sb-expired','Under review':'sb-review',Active:'sb-active',Draft:'sb-draft'};
+  return '<span class="status-badge '+(m[s]||'sb-draft')+'">'+s+'</span>';
+}
+function compTag(c){
+  const m={Compliant:'ct-ok','At risk':'ct-risk','Non-compliant':'ct-bad','N/A':'ct-na'};
+  return '<span class="comp-tag '+(m[c]||'ct-na')+'">'+c+'</span>';
+}
+function prioClass(p){ return p==='Urgent'?'prio-u':p==='High'?'prio-h':'prio-n'; }
+
+// ── AUTH ──────────────────────────────────────────────────────────────
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value;
+  const err=document.getElementById('loginErr');
+  if(CREDS[u]&&CREDS[u].pass===p){
+    currentUser=u; currentRole=CREDS[u].role;
+    err.classList.remove('show');
+    document.getElementById('loginScreen').style.display='none';
+    document.getElementById('appScreen').style.display='block';
+    document.getElementById('userBadge').innerHTML='&#128100; '+CREDS[u].label+' ('+u+')';
+    const ro=currentRole==='viewer';
+    document.getElementById('btnAddClient').style.display=ro?'none':'';
+    document.getElementById('btnAddDoc').style.display=ro?'none':'';
+    renderAll();
+  } else { err.classList.add('show'); }
+}
+document.getElementById('loginUser').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('loginPass').focus(); });
+
+
+
+// ── PASSWORD MODAL ────────────────────────────────────────────────────
+function openPwModal(){
+  const ul=document.getElementById('pwUserList');
+  const accounts=currentRole==='admin'?Object.keys(CREDS):[currentUser];
+  ul.innerHTML=accounts.map(u=>{
+    const info=CREDS[u];
+    return '<div class="pw-row" id="pwrow-'+u+'">'
+      +'<div><div class="pw-name">'+info.label+'</div><div class="pw-role">'+u+' &middot; '+info.role+'</div></div>'
+      +'<button class="pw-chg-btn" onclick="togglePwForm(\''+u+'\')">Change</button>'
+      +'</div>'
+      +'<div class="pw-form" id="pwform-'+u+'">'
+      +'<div class="pw-err-msg" id="pwerr-'+u+'"></div>'
+      +'<input type="password" id="pwnew-'+u+'" placeholder="New password">'
+      +'<input type="password" id="pwcnf-'+u+'" placeholder="Confirm new password">'
+      +'<div class="pw-form-btns">'
+      +'<button class="pw-form-save" onclick="savePw(\''+u+'\')">Save</button>'
+      +'<button class="pw-form-cancel" onclick="togglePwForm(\''+u+'\')">Cancel</button>'
+      +'</div></div>';
+  }).join('');
+  document.getElementById('pwModal').classList.add('open');
+}
+function togglePwForm(u){
+  const f=document.getElementById('pwform-'+u);
+  const isOpen=f.classList.contains('open');
+  document.querySelectorAll('.pw-form').forEach(el=>el.classList.remove('open'));
+  if(!isOpen){ f.classList.add('open'); document.getElementById('pwnew-'+u).value=''; document.getElementById('pwcnf-'+u).value=''; document.getElementById('pwnew-'+u).focus(); }
+}
+function savePw(u){
+  const np=document.getElementById('pwnew-'+u).value;
+  const cp=document.getElementById('pwcnf-'+u).value;
+  const err=document.getElementById('pwerr-'+u);
+  if(!np||np!==cp){ err.textContent='Passwords do not match.'; err.classList.add('show'); return; }
+  if(np.length<6){ err.textContent='Minimum 6 characters required.'; err.classList.add('show'); return; }
+  err.classList.remove('show');
+  CREDS[u].pass=np; saveCreds(); togglePwForm(u);
+  showToast('Password updated for '+CREDS[u].label+'.');
+}
+function closePwModal(){ document.getElementById('pwModal').classList.remove('open'); }
+
+// ── STATS ─────────────────────────────────────────────────────────────
+function updateStats(){
+  let tot=0,active=0,comp=0,pend=0,rev=0,exp=0,ovd=0;
+  CLIENTS.forEach(c=>c.docs.forEach(d=>{
+    tot++;
+    if(d.status==='Active') active++;
+    else if(d.status==='Completed') comp++;
+    else if(d.status==='Pending'||d.status==='Draft') pend++;
+    else if(d.status==='Under review') rev++;
+    else if(d.status==='Expired') exp++;
+    if(isOv(d.expiry,d.status)||isOv(d.noticedate,d.status)) ovd++;
+  }));
+  document.getElementById('statsRow').innerHTML=
+    '<div class="sp"><div class="sv">'+tot+'</div><div class="sl">Total docs</div></div>'+
+    '<div class="sp gc"><div class="sv">'+active+'</div><div class="sl">Active</div></div>'+
+    '<div class="sp gc"><div class="sv">'+comp+'</div><div class="sl">Completed</div></div>'+
+    '<div class="sp oc"><div class="sv">'+pend+'</div><div class="sl">Pending</div></div>'+
+    '<div class="sp ac"><div class="sv">'+rev+'</div><div class="sl">Under review</div></div>'+
+    '<div class="sp rc"><div class="sv">'+exp+'</div><div class="sl">Expired</div></div>'+
+    '<div class="sp rc"><div class="sv">'+ovd+'</div><div class="sl">Overdue</div></div>'+
+    '<div class="sp"><div class="sv">'+CLIENTS.length+'</div><div class="sl">Clients</div></div>';
+}
+
+function getYears(){
+  const ys=new Set();
+  CLIENTS.forEach(c=>{ if(c.year)ys.add(c.year); c.docs.forEach(d=>{ if(d.year)ys.add(d.year); }); });
+  return Array.from(ys).sort((a,b)=>b.localeCompare(a));
+}
+
+function populateYearFilter(){
+  const sel=document.getElementById('filterYear'); const cur=sel.value;
+  sel.innerHTML='<option value="">All years</option>'+getYears().map(y=>'<option'+(y===cur?' selected':'')+'>'+y+'</option>').join('');
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────
+function setView(v){
+  currentView=v;
+  document.getElementById('vt-table').classList.toggle('active',v==='table');
+  document.getElementById('vt-card').classList.toggle('active',v==='card');
+  renderAll();
+}
+
+function renderAll(){
+  updateStats(); populateYearFilter();
+  const srch=document.getElementById('searchInput').value.toLowerCase();
+  const fY=document.getElementById('filterYear').value;
+  const fS=document.getElementById('filterStatus').value;
+  const fT=document.getElementById('filterType').value;
+  const fC=document.getElementById('filterComp').value;
+  const area=document.getElementById('mainArea'); area.innerHTML='';
+
+  // overdue alert
+  const ovList=[];
+  CLIENTS.forEach(c=>c.docs.forEach(d=>{ if(isOv(d.expiry,d.status)||(d.noticedate&&d.noticedate<todayStr()&&d.status!=='Completed'&&d.status!=='Expired')) ovList.push(d.title+' ('+c.name+')'); }));
+  if(ovList.length){
+    const nb=document.createElement('div'); nb.className='notice-bar';
+    nb.innerHTML='&#9888;&nbsp;<strong>'+ovList.length+' overdue document'+(ovList.length>1?'s':'')+':</strong>&nbsp;'+ovList.slice(0,3).join(', ')+(ovList.length>3?' +'+( ovList.length-3)+' more':'');
+    area.appendChild(nb);
+  }
+
+  const years=fY?[fY]:getYears();
+  let anyVisible=false;
+
+  years.forEach(yr=>{
+    const clientsInYear=CLIENTS.filter(c=>{
+      const inYear=(c.year===yr)||c.docs.some(d=>d.year===yr);
+      if(!inYear)return false;
+      if(fS||fT||fC||srch) return getFilteredDocs(c,yr,srch,fS,fT,fC).length>0;
+      return true;
+    });
+    if(!clientsInYear.length) return;
+    anyVisible=true;
+
+    const allDocs=[];
+    CLIENTS.forEach(c=>c.docs.forEach(d=>{ if(d.year===yr) allDocs.push(d); }));
+    const yComp=allDocs.filter(d=>d.status==='Completed'||d.status==='Active').length;
+    const yPend=allDocs.filter(d=>d.status==='Pending'||d.status==='Draft').length;
+    const yExp=allDocs.filter(d=>d.status==='Expired').length;
+
+    const sec=document.createElement('div');
+    sec.className='year-section'+(openYears.has(yr)?'':' collapsed');
+
+    sec.innerHTML='<div class="year-divider" onclick="toggleYear(\''+yr+'\')">'+
+      '<div class="year-label">FY '+yr+'</div>'+
+      '<div class="year-line"></div>'+
+      '<div class="year-meta-text">'+clientsInYear.length+' client'+(clientsInYear.length!==1?'s':'')+
+      ' &nbsp;&bull;&nbsp; '+allDocs.length+' doc'+(allDocs.length!==1?'s':'')+
+      ' &nbsp;&bull;&nbsp; <span style="color:#1E5C2E">'+yComp+' done</span>'+
+      ' &nbsp;&bull;&nbsp; <span style="color:#7A4B0A">'+yPend+' pending</span>'+
+      ' &nbsp;&bull;&nbsp; <span style="color:#8B2020">'+yExp+' expired</span></div>'+
+      '<span class="year-chev">&#8964;</span>'+
+      '</div><div class="year-body"></div>';
+
+    area.appendChild(sec);
+    const yBody=sec.querySelector('.year-body');
+
+    clientsInYear.forEach(c=>{
+      const globalIdx=CLIENTS.findIndex(x=>x.id===c.id);
+      const filtDocs=getFilteredDocs(c,yr,srch,fS,fT,fC);
+      const docsToShow=(fS||fT||fC||srch)?filtDocs:c.docs.filter(d=>d.year===yr||(!d.year&&c.year===yr));
+      if(!docsToShow.length&&(fS||fT||fC||srch)) return;
+
+      const p=pct(c.docs);
+      const csList=c.docs.map(d=>d.compliance);
+      let oc='N/A';
+      if(csList.includes('Non-compliant')) oc='Non-compliant';
+      else if(csList.includes('At risk')) oc='At risk';
+      else if(csList.every(s=>s==='Compliant'||s==='N/A')) oc='Compliant';
+
+      const cb=document.createElement('div');
+      cb.className='client-block'+(openClients.has(c.id)?'':' collapsed');
+
+      cb.innerHTML='<div class="client-hdr" onclick="toggleClient('+c.id+')">'+
+        '<div class="av" style="'+avStyle(globalIdx)+'">'+initials(c.name)+'</div>'+
+        '<div class="client-info">'+
+          '<div class="client-name">'+c.name+'</div>'+
+          '<div class="client-sub">'+c.type+' &middot; '+(c.ref||'')+(c.advocate?' &middot; '+c.advocate:'')+'</div>'+
+        '</div>'+
+        '<div class="prog-wrap">'+
+          '<div class="prog-bar"><div class="prog-fill" style="width:'+p+'%;background:'+pcColor(p)+'"></div></div>'+
+          '<div class="prog-lbl">'+p+'% complete</div>'+
+        '</div>'+
+        compTag(oc)+
+        (currentRole!=='viewer'?'<button class="del-client-btn" title="Delete client" onclick="event.stopPropagation();delClient('+c.id+')" style="background:none;border:1px solid rgba(139,32,32,0.3);border-radius:4px;padding:3px 9px;font-size:11px;cursor:pointer;color:#8B2020;font-family:Inter,sans-serif;margin-left:6px;white-space:nowrap;flex-shrink:0">&#128465; Delete client</button>':'')+
+        '<span class="chev-icon">&#8964;</span>'+
+      '</div>'+
+      '<div class="tbl-outer">'+(currentView==='table'?buildTable(docsToShow,c.id):buildCards(docsToShow,c.id))+'</div>';
+
+      if(currentRole!=='viewer'){
+        const addBtn=document.createElement('button');
+        addBtn.className='add-row-btn';
+        addBtn.innerHTML='&#43; Add document for '+c.name;
+        addBtn.onclick=function(){ openAddDocModal(c.id,yr); };
+        cb.querySelector('.tbl-outer').appendChild(addBtn);
+      }
+      yBody.appendChild(cb);
+    });
+  });
+
+  if(!anyVisible) area.innerHTML='<div class="empty-state">No documents match the current filters.</div>';
+}
+
+function getFilteredDocs(c,yr,srch,fS,fT,fC){
+  return c.docs.filter(d=>{
+    if(yr&&d.year!==yr&&!(c.year===yr&&!d.year)) return false;
+    if(fS&&d.status!==fS) return false;
+    if(fT&&d.type!==fT) return false;
+    if(fC&&d.compliance!==fC) return false;
+    if(srch){
+      const h=(c.name+c.type+(d.title||'')+(d.ref||'')+(d.counterparty||'')+(d.advocate||'')).toLowerCase();
+      if(!h.includes(srch)) return false;
+    }
+    return true;
+  });
+}
+
+function buildTable(docs,clientId){
+  if(!docs.length) return '<div class="empty-state">No documents for this year yet.</div>';
+  let rows='';
+  docs.forEach(d=>{
+    const ov=isOv(d.expiry,d.status);
+    const dl=dLeft(d.expiry);
+    let exCell='<td class="dash-cell">&#8212;</td>';
+    if(d.expiry){
+      let cls='date-cell'; let extra='';
+      if(ov){ cls+=' ov'; extra='<span class="ov-warn">&#9888; '+Math.abs(dl)+'d</span>'; }
+      else if(dl!==null&&dl<=30){ cls+=' soon'; extra='<span style="font-size:10px;color:#7A4B0A;margin-left:3px">'+dl+'d</span>'; }
+      exCell='<td class="'+cls+'">'+fmtD(d.expiry)+extra+'</td>';
+    }
+    const canEdit=currentRole!=='viewer';
+    rows+='<tr'+(ov?' class="ov-row"':'')+'>'
+      +'<td class="doc-name-cell"><div class="doc-title">'+(d.priority==='Urgent'?'&#128308; ':d.priority==='High'?'&#128992; ':'')+d.title+'</div><div class="doc-ref">'+(d.ref||'')+(d.file&&d.file.dataUrl?' &nbsp;<a href="'+d.file.dataUrl+'" download="'+d.file.name+'" title="'+d.file.name+'" onclick="event.stopPropagation()" style="color:var(--blue);text-decoration:none">&#128206;</a>':'')+'</div></td>'
+      +'<td>'+typeChip(d.type)+'</td>'
+      +'<td>'+statusBadge(d.status)+'</td>'
+      +'<td>'+compTag(d.compliance)+'</td>'
+      +'<td class="'+prioClass(d.priority)+'">'+d.priority+'</td>'
+      +(d.issued?'<td class="date-cell">'+fmtD(d.issued)+'</td>':'<td class="dash-cell">&#8212;</td>')
+      +(d.signed?'<td class="date-cell">'+fmtD(d.signed)+'</td>':'<td class="dash-cell">&#8212;</td>')
+      +(d.effective?'<td class="date-cell">'+fmtD(d.effective)+'</td>':'<td class="dash-cell">&#8212;</td>')
+      +exCell
+      +(d.renewal?'<td class="date-cell">'+fmtD(d.renewal)+'</td>':'<td class="dash-cell">&#8212;</td>')
+      +(d.reviewed?'<td class="date-cell">'+fmtD(d.reviewed)+'</td>':'<td class="dash-cell">&#8212;</td>')
+      +(d.noticedate?'<td class="date-cell'+(d.noticedate<todayStr()&&d.status!=='Completed'&&d.status!=='Expired'?' ov':'')+'">'+fmtD(d.noticedate)+'</td>':'<td class="dash-cell">&#8212;</td>')
+      +'<td><span class="notice-pill">'+(d.noticeperiod||'&#8212;')+'</span></td>'
+      +'<td style="font-size:12px;color:#3A3835;white-space:normal;max-width:120px">'+(d.counterparty||'&#8212;')+'</td>'
+      +'<td style="font-size:12px;color:#3A3835">'+(d.advocate||'&#8212;')+'</td>'
+      +'<td style="font-size:12px;color:#3A3835">'+(d.jurisdiction||'&#8212;')+'</td>'
+      +'<td style="font-size:12px;color:#3A3835">'+(d.tcv||'&#8212;')+'</td>'
+      +'<td style="font-size:12px;color:#3A3835">'+(d.paymentterms||'&#8212;')+'</td>'
+      +'<td style="font-size:12px;color:#3A3835">'+(d.autorenewal||'&#8212;')+'</td>'
+      +(d.gracedate?'<td class="date-cell">'+fmtD(d.gracedate)+'</td>':'<td class="dash-cell">&#8212;</td>')
+      +(d.curedate?'<td class="date-cell">'+fmtD(d.curedate)+'</td>':'<td class="dash-cell">&#8212;</td>')
+      +(d.escalationdate?'<td class="date-cell">'+fmtD(d.escalationdate)+'</td>':'<td class="dash-cell">&#8212;</td>')
+      +(d.milestonedate?'<td class="date-cell">'+fmtD(d.milestonedate)+'</td>':'<td class="dash-cell">&#8212;</td>')
+      +(d.paymentdate?'<td class="date-cell'+(isOv(d.paymentdate,d.status)?' ov':'')+'">'+fmtD(d.paymentdate)+'</td>':'<td class="dash-cell">&#8212;</td>')
+      +'<td style="font-size:12px;color:#3A3835">'+(d.termconvenience||'&#8212;')+'</td>'
+      +'<td style="font-size:12px;color:#3A3835">'+(d.forcemajeure||'&#8212;')+'</td>'
+      +'<td style="font-size:12px;color:#3A3835">'+(d.disputeresolution||'&#8212;')+'</td>'
+      +'<td style="font-size:12px;color:#3A3835">'+(d.ipownership||'&#8212;')+'</td>'
+      +'<td style="font-size:12px;color:#3A3835">'+(d.noncompete||'&#8212;')+'</td>'
+      +'<td>'+(canEdit?'<button class="action-btn" onclick="openEditDoc('+clientId+','+d.id+')">Edit</button><button class="action-btn del" onclick="delDoc('+clientId+','+d.id+')">Del</button>':'<span style="font-size:11px;color:#6B6860">View only</span>')+'</td>'
+      +'</tr>';
+  });
+  return '<table>'
+    +'<thead><tr>'
+    +'<th>Document</th><th>Type</th><th>Status</th><th>Compliance</th><th>Priority</th>'
+    +'<th>Issued</th><th>Signed</th><th>Effective</th><th>Expiry / Deadline</th>'
+    +'<th>Renewal</th><th>Last reviewed</th><th>Notice date</th><th>Notice period</th>'
+    +'<th>Counter-party</th><th>Advocate</th><th>Jurisdiction</th>'
+    +'<th>TCV</th><th>Payment terms</th><th>Auto-renewal</th>'
+    +'<th>Grace period end</th><th>Cure period end</th><th>Escalation date</th><th>Next milestone</th><th>Next payment due</th>'
+    +'<th>Termination for convenience</th><th>Force majeure</th><th>Dispute resolution</th>'
+    +'<th>IP ownership</th><th>Non-compete</th>'
+    +'<th>Actions</th>'
+    +'</tr></thead><tbody>'+rows+'</tbody></table>';
+}
+
+function buildCards(docs,clientId){
+  if(!docs.length) return '<div class="empty-state">No documents for this year yet.</div>';
+  const canEdit=currentRole!=='viewer';
+  let html='<div class="card-grid">';
+  docs.forEach(d=>{
+    const ov=isOv(d.expiry,d.status);
+    html+='<div class="doc-card">'
+      +'<div class="dc-top"><div><div class="doc-title" style="margin-bottom:5px">'+(d.priority==='Urgent'?'&#128308; ':d.priority==='High'?'&#128992; ':'')+d.title+'</div>'
+      +typeChip(d.type)+(d.ref?'<span class="doc-ref" style="margin-left:6px">'+d.ref+'</span>':'')+'</div>'
+      +'<div style="text-align:right;display:flex;flex-direction:column;gap:4px;align-items:flex-end">'+statusBadge(d.status)+compTag(d.compliance)+'</div></div>'
+      +'<div class="dc-body">'
+      +'<div style="font-size:10px;font-weight:600;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;padding:6px 0 3px;border-bottom:1px solid var(--rule);margin-bottom:2px">Key Dates</div>'
+      +'<div class="dc-row"><span class="dc-lbl">Issued</span><span class="dc-val">'+fmtD(d.issued)+'</span></div>'
+      +'<div class="dc-row"><span class="dc-lbl">Signed</span><span class="dc-val">'+fmtD(d.signed)+'</span></div>'
+      +'<div class="dc-row"><span class="dc-lbl">Effective</span><span class="dc-val">'+fmtD(d.effective)+'</span></div>'
+      +'<div class="dc-row"><span class="dc-lbl">Expiry</span><span class="dc-val" style="color:'+(ov?'#8B2020':'inherit')+'">'+fmtD(d.expiry)+(ov?' &#9888;':'')+'</span></div>'
+      +'<div class="dc-row"><span class="dc-lbl">Renewal date</span><span class="dc-val">'+fmtD(d.renewal)+'</span></div>'
+      +(d.gracedate?'<div class="dc-row"><span class="dc-lbl">Grace period end</span><span class="dc-val">'+fmtD(d.gracedate)+'</span></div>':'')
+      +(d.curedate?'<div class="dc-row"><span class="dc-lbl">Cure period end</span><span class="dc-val">'+fmtD(d.curedate)+'</span></div>':'')
+      +(d.escalationdate?'<div class="dc-row"><span class="dc-lbl">Escalation date</span><span class="dc-val">'+fmtD(d.escalationdate)+'</span></div>':'')
+      +(d.lockindate?'<div class="dc-row"><span class="dc-lbl">Lock-in end</span><span class="dc-val">'+fmtD(d.lockindate)+'</span></div>':'')
+      +(d.milestonedate?'<div class="dc-row"><span class="dc-lbl">Next milestone</span><span class="dc-val">'+fmtD(d.milestonedate)+'</span></div>':'')
+      +(d.paymentdate?'<div class="dc-row"><span class="dc-lbl">Next payment due</span><span class="dc-val" style="color:'+(isOv(d.paymentdate,d.status)?'#8B2020':'inherit')+'">'+fmtD(d.paymentdate)+'</span></div>':'')
+      +'<div class="dc-row"><span class="dc-lbl">Notice date</span><span class="dc-val">'+fmtD(d.noticedate)+'</span></div>'
+      +'<div class="dc-row"><span class="dc-lbl">Notice period</span><span class="dc-val">'+(d.noticeperiod||'&#8212;')+'</span></div>'
+      +(d.autorenewal?'<div class="dc-row"><span class="dc-lbl">Auto-renewal</span><span class="dc-val">'+d.autorenewal+'</span></div>':'')
+      +(d.lockin?'<div class="dc-row"><span class="dc-lbl">Lock-in / Min. term</span><span class="dc-val">'+d.lockin+'</span></div>':'')
+      +'<div style="font-size:10px;font-weight:600;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;padding:6px 0 3px;border-bottom:1px solid var(--rule);margin:6px 0 2px">Financial</div>'
+      +(d.tcv?'<div class="dc-row"><span class="dc-lbl">Contract value (TCV)</span><span class="dc-val">'+d.tcv+'</span></div>':'')
+      +(d.paymentterms?'<div class="dc-row"><span class="dc-lbl">Payment terms</span><span class="dc-val">'+d.paymentterms+'</span></div>':'')
+      +(d.paymentfreq?'<div class="dc-row"><span class="dc-lbl">Payment frequency</span><span class="dc-val">'+d.paymentfreq+'</span></div>':'')
+      +(d.retainer?'<div class="dc-row"><span class="dc-lbl">Retainer</span><span class="dc-val">'+d.retainer+'</span></div>':'')
+      +(d.securitydeposit?'<div class="dc-row"><span class="dc-lbl">Security deposit</span><span class="dc-val">'+d.securitydeposit+'</span></div>':'')
+      +(d.liabilitycap?'<div class="dc-row"><span class="dc-lbl">Liability cap</span><span class="dc-val">'+d.liabilitycap+'</span></div>':'')
+      +(d.liquidateddamages?'<div class="dc-row"><span class="dc-lbl">Liquidated damages</span><span class="dc-val">'+d.liquidateddamages+'</span></div>':'')
+      +(d.latepaymentinterest?'<div class="dc-row"><span class="dc-lbl">Late payment interest</span><span class="dc-val">'+d.latepaymentinterest+'</span></div>':'')
+      +(d.revshare?'<div class="dc-row"><span class="dc-lbl">Revenue share / Royalty</span><span class="dc-val">'+d.revshare+'</span></div>':'')
+      +(d.priceescalation?'<div class="dc-row"><span class="dc-lbl">Price escalation</span><span class="dc-val">'+d.priceescalation+'</span></div>':'')
+      +(d.performancebond?'<div class="dc-row"><span class="dc-lbl">Performance bond</span><span class="dc-val">'+d.performancebond+'</span></div>':'')
+      +'<div style="font-size:10px;font-weight:600;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;padding:6px 0 3px;border-bottom:1px solid var(--rule);margin:6px 0 2px">Confidentiality &amp; IP</div>'
+      +(d.ndatype?'<div class="dc-row"><span class="dc-lbl">NDA type</span><span class="dc-val">'+d.ndatype+'</span></div>':'')
+      +(d.confidentialityduration?'<div class="dc-row"><span class="dc-lbl">Confidentiality duration</span><span class="dc-val">'+d.confidentialityduration+'</span></div>':'')
+      +(d.confidentialitysurvives?'<div class="dc-row"><span class="dc-lbl">Survives termination</span><span class="dc-val">'+d.confidentialitysurvives+'</span></div>':'')
+      +(d.ipownership?'<div class="dc-row"><span class="dc-lbl">IP ownership</span><span class="dc-val">'+d.ipownership+'</span></div>':'')
+      +(d.noncompete?'<div class="dc-row"><span class="dc-lbl">Non-compete</span><span class="dc-val">'+d.noncompete+'</span></div>':'')
+      +(d.noncompetescope?'<div class="dc-row"><span class="dc-lbl">Non-compete scope</span><span class="dc-val">'+d.noncompetescope+'</span></div>':'')
+      +(d.nonsolicitation?'<div class="dc-row"><span class="dc-lbl">Non-solicitation</span><span class="dc-val">'+d.nonsolicitation+'</span></div>':'')
+      +(d.dataprotection?'<div class="dc-row"><span class="dc-lbl">Data protection</span><span class="dc-val">'+d.dataprotection+'</span></div>':'')
+      +(d.datareturn?'<div class="dc-row"><span class="dc-lbl">Data return / destroy</span><span class="dc-val">'+d.datareturn+'</span></div>':'')
+      +'<div style="font-size:10px;font-weight:600;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;padding:6px 0 3px;border-bottom:1px solid var(--rule);margin:6px 0 2px">Termination</div>'
+      +(d.termconvenience?'<div class="dc-row"><span class="dc-lbl">For convenience</span><span class="dc-val">'+d.termconvenience+'</span></div>':'')
+      +(d.termcause?'<div class="dc-row"><span class="dc-lbl">For cause</span><span class="dc-val">'+d.termcause+'</span></div>':'')
+      +(d.cureperiod?'<div class="dc-row"><span class="dc-lbl">Cure period</span><span class="dc-val">'+d.cureperiod+'</span></div>':'')
+      +(d.terminsolvency?'<div class="dc-row"><span class="dc-lbl">For insolvency</span><span class="dc-val">'+d.terminsolvency+'</span></div>':'')
+      +(d.changeofcontrol?'<div class="dc-row"><span class="dc-lbl">Change of control</span><span class="dc-val">'+d.changeofcontrol+'</span></div>':'')
+      +(d.exitassistance?'<div class="dc-row"><span class="dc-lbl">Exit assistance</span><span class="dc-val">'+d.exitassistance+'</span></div>':'')
+      +(d.survivalclauses?'<div class="dc-row"><span class="dc-lbl">Survival clauses</span><span class="dc-val">'+d.survivalclauses+'</span></div>':'')
+      +'<div style="font-size:10px;font-weight:600;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;padding:6px 0 3px;border-bottom:1px solid var(--rule);margin:6px 0 2px">Obligations &amp; Governing Law</div>'
+      +(d.sla?'<div class="dc-row"><span class="dc-lbl">SLA / KPI</span><span class="dc-val">'+d.sla+'</span></div>':'')
+      +(d.auditrights?'<div class="dc-row"><span class="dc-lbl">Audit rights</span><span class="dc-val">'+d.auditrights+'</span></div>':'')
+      +(d.subcontracting?'<div class="dc-row"><span class="dc-lbl">Subcontracting</span><span class="dc-val">'+d.subcontracting+'</span></div>':'')
+      +(d.assignment?'<div class="dc-row"><span class="dc-lbl">Assignment</span><span class="dc-val">'+d.assignment+'</span></div>':'')
+      +(d.forcemajeure?'<div class="dc-row"><span class="dc-lbl">Force majeure</span><span class="dc-val">'+d.forcemajeure+'</span></div>':'')
+      +'<div class="dc-row"><span class="dc-lbl">Counter-party</span><span class="dc-val">'+(d.counterparty||'&#8212;')+'</span></div>'
+      +(d.signatory?'<div class="dc-row"><span class="dc-lbl">Authorised signatory</span><span class="dc-val">'+d.signatory+'</span></div>':'')
+      +'<div class="dc-row"><span class="dc-lbl">Advocate</span><span class="dc-val">'+(d.advocate||'&#8212;')+'</span></div>'
+      +(d.law?'<div class="dc-row"><span class="dc-lbl">Governing law</span><span class="dc-val">'+d.law+'</span></div>':'')
+      +(d.jurisdiction?'<div class="dc-row"><span class="dc-lbl">Jurisdiction</span><span class="dc-val">'+d.jurisdiction+'</span></div>':'')
+      +(d.disputeresolution?'<div class="dc-row"><span class="dc-lbl">Dispute resolution</span><span class="dc-val">'+d.disputeresolution+'</span></div>':'')
+      +(d.arbitrationinstitution?'<div class="dc-row"><span class="dc-lbl">Arbitration institution</span><span class="dc-val">'+d.arbitrationinstitution+'</span></div>':'')
+      +(d.statutes?'<div class="dc-row"><span class="dc-lbl">Applicable statutes</span><span class="dc-val">'+d.statutes+'</span></div>':'')
+      +(d.regulatoryapprovals?'<div class="dc-row"><span class="dc-lbl">Regulatory approvals</span><span class="dc-val">'+d.regulatoryapprovals+'</span></div>':'')
+      +(d.notes?'<div class="dc-row" style="margin-top:6px"><span class="dc-lbl">Notes</span><span class="dc-val" style="white-space:normal">'+d.notes+'</span></div>':'')
+      +(d.file&&d.file.dataUrl?'<div class="dc-row" style="margin-top:6px"><span class="dc-lbl">Attached file</span><span class="dc-val"><a href="'+d.file.dataUrl+'" download="'+d.file.name+'" style="color:var(--blue);text-decoration:none">&#128206; '+d.file.name+'</a></span></div>':'')
+      +(canEdit?'<div style="margin-top:10px;display:flex;gap:6px"><button class="action-btn" onclick="openEditDoc('+clientId+','+d.id+')">Edit</button><button class="action-btn del" onclick="delDoc('+clientId+','+d.id+')">Delete</button></div>':'')
+      +'</div></div>';
+  });
+  html+='</div>';
+  return html;
+}
+
+function toggleYear(yr){ if(openYears.has(yr))openYears.delete(yr); else openYears.add(yr); renderAll(); }
+function toggleClient(id){ if(openClients.has(id))openClients.delete(id); else openClients.add(id); renderAll(); }
+
+// ── DOC MODAL ────────────────────────────────────────────────────────
+function syncYearDropdown(selId){
+  const sel=document.getElementById(selId); if(!sel) return;
+  const existing=Array.from(sel.options).map(o=>o.value);
+  getYears().forEach(y=>{ if(!existing.includes(y)){ const opt=document.createElement('option'); opt.value=y; opt.textContent=y; sel.appendChild(opt); } });
+}
+function openAddDocModal(clientId,yr){
+  if(currentRole==='viewer') return;
+  editDocId=null; editDocClientId=clientId;
+  document.getElementById('docModalTitle').textContent='Add Document';
+  clearDocForm(); populateClientSel(); resetUploadUI();
+  syncYearDropdown('fd-year');
+  if(clientId) document.getElementById('fd-client').value=clientId;
+  if(yr) document.getElementById('fd-year').value=yr;
+  document.getElementById('docModal').classList.add('open');
+}
+function openEditDoc(clientId,docId){
+  if(currentRole==='viewer') return;
+  editDocId=docId; editDocClientId=clientId;
+  const c=CLIENTS.find(x=>x.id===clientId), d=c.docs.find(x=>x.id===docId);
+  document.getElementById('docModalTitle').textContent='Edit Document';
+  clearDocForm(); populateClientSel();
+  // Ensure the doc's year option exists in the dropdown before setting
+  const yrSel=document.getElementById('fd-year');
+  if(yrSel&&d.year){
+    const opts=Array.from(yrSel.options).map(o=>o.value);
+    if(!opts.includes(d.year)){ const opt=document.createElement('option'); opt.value=d.year; opt.textContent=d.year; yrSel.appendChild(opt); }
+  }
+  // Populate all text/date fields
+  ALL_DOC_FIELDS.forEach(k=>{ const el=document.getElementById('fd-'+k); if(el) el.value=d[k]||''; });
+  // Populate all select fields
+  ALL_DOC_SELECTS.forEach(k=>{ const el=document.getElementById('fd-'+k); if(el) el.value=d[k]||''; });
+  document.getElementById('fd-client').value=clientId;
+  // Restore previously attached file (if any)
+  resetUploadUI();
+  if(d.file&&d.file.dataUrl){ attachedFile={name:d.file.name,type:d.file.type,size:d.file.size,dataUrl:d.file.dataUrl}; showFileChip(); setUploadStatus('done','&#9989; '+d.file.name+' attached to this record. Upload a new file to replace it.'); }
+  document.getElementById('docModal').classList.add('open');
+}
+function closeDocModal(){ document.getElementById('docModal').classList.remove('open'); }
+
+// ── FILE UPLOAD + AUTO-PROCESS ────────────────────────────────────────
+function resetUploadUI(){
+  attachedFile=null;
+  const uz=document.getElementById('uploadZone');
+  uz.classList.remove('has-file');
+  document.getElementById('uzText').textContent='Click to upload a document (PDF, Word, or any file)';
+  const st=document.getElementById('uzStatus');
+  st.className='uz-status'; st.innerHTML='';
+  document.getElementById('fd-file').value='';
+}
+function setUploadStatus(kind,msg){
+  const st=document.getElementById('uzStatus');
+  st.className='uz-status show '+kind;
+  st.innerHTML=msg;
+}
+function showFileChip(){
+  if(!attachedFile) return;
+  const uz=document.getElementById('uploadZone');
+  uz.classList.add('has-file');
+  const kb=(attachedFile.size/1024).toFixed(0);
+  document.getElementById('uzText').innerHTML='&#9989; '+attachedFile.name+' <span style="color:#6B6860;font-weight:400">('+kb+' KB)</span>';
+}
+
+function handleFileUpload(ev){
+  const file=ev.target.files&&ev.target.files[0];
+  if(!file) return;
+  if(file.size>8*1024*1024){ setUploadStatus('warn','&#9888; File is larger than 8 MB. It will be attached but may slow saving.'); }
+  const reader=new FileReader();
+  reader.onload=function(e){
+    attachedFile={name:file.name,type:file.type,size:file.size,dataUrl:e.target.result};
+    showFileChip();
+    // Auto-fill title from filename if title is empty
+    const titleEl=document.getElementById('fd-title');
+    if(titleEl&&!titleEl.value.trim()){
+      titleEl.value=file.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim();
+      flashField('fd-title');
+    }
+    // Now try to extract text for clause auto-fill
+    extractAndAutofill(file);
+  };
+  reader.readAsDataURL(file);
+}
+
+let LAST_SCAN_TEXT='';
+function extractAndAutofill(file){
+  const name=(file.name||'').toLowerCase();
+  setUploadStatus('working','&#8987; Reading document and detecting clauses&hellip;');
+  const done=function(text){
+    LAST_SCAN_TEXT=text||'';
+    if(text&&text.trim().length>30){
+      const n=autofillFromText(text);
+      recalcDates();
+      renderScanFindings(n,text);
+    } else {
+      recalcDates();
+      LAST_SCAN_TEXT='';
+      setUploadStatus('warn','&#9989; File attached. No readable text found (e.g. a scanned/image PDF or .doc file) — dates still auto-calculate from anything you type. Fill the rest manually.');
+    }
+  };
+  try{
+    if(name.endsWith('.pdf')||file.type==='application/pdf'){
+      if(!window.pdfjsLib){ done(''); return; }
+      const fr=new FileReader();
+      fr.onload=function(e){
+        const data=new Uint8Array(e.target.result);
+        pdfjsLib.getDocument({data}).promise.then(function(pdf){
+          const maxPages=Math.min(pdf.numPages,15);
+          let chain=Promise.resolve(''); 
+          for(let i=1;i<=maxPages;i++){
+            chain=chain.then(function(acc){
+              return pdf.getPage(i).then(function(page){
+                return page.getTextContent().then(function(tc){
+                  return acc+' '+tc.items.map(function(it){return it.str;}).join(' ');
+                });
+              });
+            });
+          }
+          chain.then(done).catch(function(){done('');});
+        }).catch(function(){ done(''); });
+      };
+      fr.readAsArrayBuffer(file);
+    } else if(name.endsWith('.docx')){
+      if(!window.mammoth){ done(''); return; }
+      const fr=new FileReader();
+      fr.onload=function(e){
+        mammoth.extractRawText({arrayBuffer:e.target.result})
+          .then(function(r){ done(r.value||''); })
+          .catch(function(){ done(''); });
+      };
+      fr.readAsArrayBuffer(file);
+    } else if(name.endsWith('.txt')||name.endsWith('.csv')||name.endsWith('.md')||file.type.indexOf('text')===0){
+      const fr=new FileReader();
+      fr.onload=function(e){ done(e.target.result||''); };
+      fr.readAsText(file);
+    } else {
+      // Unsupported for text extraction (e.g. .doc, images, zip) — just attach
+      done('');
+    }
+  }catch(err){ done(''); }
+}
+
+function flashField(id){
+  const el=document.getElementById(id);
+  if(el){ el.classList.remove('autofilled'); void el.offsetWidth; el.classList.add('autofilled'); }
+}
+function setIfEmpty(id,val){
+  const el=document.getElementById(id);
+  if(!el||!val) return false;
+  if(el.value&&el.value.trim()!=='') return false; // don't overwrite user input
+  el.value=val; flashField(id); return true;
+}
+function setSelectIfEmpty(id,val){
+  const el=document.getElementById(id);
+  if(!el||!val) return false;
+  if(el.value&&el.value.trim()!=='') return false;
+  const opts=Array.from(el.options).map(o=>o.value);
+  if(opts.indexOf(val)<0) return false;
+  el.value=val; flashField(id); return true;
+}
+function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// Render the findings summary + the extracted text panel after a scan.
+function renderScanFindings(n,text){
+  let html='';
+  if(n>0){
+    html='<div style="font-weight:600;margin-bottom:6px">&#9989; File attached. Auto-filled '+n+' field'+(n>1?'s':'')+' from the document &mdash; please review (highlighted in gold) and correct before saving.</div>';
+    html+='<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px">';
+    SCAN_FINDINGS.forEach(function(f){
+      html+='<span style="background:#fff;border:1px solid var(--rule-dark);border-radius:4px;padding:2px 8px;font-size:10px;color:var(--ink-mid)"><strong style="color:var(--navy)">'+escHtml(f.label)+':</strong> '+escHtml(f.val)+'</span>';
+    });
+    html+='</div>';
+  } else {
+    html='<div style="font-weight:600;margin-bottom:6px">&#9989; File attached and text read, but no standard clauses matched the patterns. Dates still auto-calculate from anything you type. Please fill fields manually.</div>';
+  }
+  const words=(text.trim().match(/\S+/g)||[]).length;
+  html+='<div style="margin-top:4px">'
+    +'<button type="button" onclick="rescanText()" style="background:var(--navy);color:var(--gold-light);border:none;border-radius:4px;padding:5px 12px;font-size:11px;cursor:pointer;font-family:Inter,sans-serif;margin-right:6px">&#8635; Re-scan text</button>'
+    +'<button type="button" onclick="toggleScanText()" style="background:none;border:1px solid var(--rule-dark);border-radius:4px;padding:5px 12px;font-size:11px;cursor:pointer;color:var(--ink-mid);font-family:Inter,sans-serif">&#128196; Show extracted text ('+words+' words)</button>'
+    +'</div>'
+    +'<div id="scanTextBox" style="display:none;margin-top:8px;max-height:160px;overflow:auto;background:#fff;border:1px solid var(--rule);border-radius:5px;padding:8px;font-size:11px;line-height:1.5;color:var(--ink-mid);white-space:pre-wrap">'+escHtml(text.slice(0,8000))+(text.length>8000?'\n…(truncated)':'')+'</div>';
+  setUploadStatus('done',html);
+}
+function toggleScanText(){
+  const b=document.getElementById('scanTextBox');
+  if(b) b.style.display=(b.style.display==='none')?'block':'none';
+}
+// Re-run detection on the already-extracted text (fills any still-empty fields).
+function rescanText(){
+  if(!LAST_SCAN_TEXT){ showToast('No extracted text to re-scan.'); return; }
+  const n=autofillFromText(LAST_SCAN_TEXT);
+  recalcDates();
+  renderScanFindings(n,LAST_SCAN_TEXT);
+  showToast(n>0?('Re-scan filled '+n+' more field'+(n>1?'s':'')+'.'):'Re-scan complete — nothing new to fill.');
+}
+
+// Best-effort clause detection from raw contract text.
+// Holds a human-readable list of what was found, for the findings panel.
+let SCAN_FINDINGS=[];
+function fillField(id,val,label){
+  if(setIfEmpty(id,val)){ SCAN_FINDINGS.push({label:label,val:val}); return 1; }
+  return 0;
+}
+function fillSelect(id,val,label){
+  if(setSelectIfEmpty(id,val)){ SCAN_FINDINGS.push({label:label,val:val}); return 1; }
+  return 0;
+}
+function titleCase(s){ return s.trim().replace(/\s+/g,' ').replace(/\b\w/g,c=>c.toUpperCase()); }
+function pluralise(n,unit){ return n+' '+unit.replace(/s?$/, (n==='1'||n===1)?'':'s'); }
+
+// ── DATE PARSING FROM DOCUMENT TEXT ──────────────────────────────────
+const MONTHS={jan:1,january:1,feb:2,february:2,mar:3,march:3,apr:4,april:4,may:5,jun:6,june:6,jul:7,july:7,aug:8,august:8,sep:9,sept:9,september:9,oct:10,october:10,nov:11,november:11,dec:12,december:12};
+function pad2(n){ return (n<10?'0':'')+n; }
+function toISO(y,m,d){
+  y=parseInt(y); m=parseInt(m); d=parseInt(d);
+  if(y<100) y+=2000;
+  if(!y||!m||!d||m<1||m>12||d<1||d>31) return '';
+  return y+'-'+pad2(m)+'-'+pad2(d);
+}
+// Find the first parseable date in a text snippet (Indian DD/MM/YYYY convention).
+function findDateIn(snippet){
+  if(!snippet) return '';
+  const s=snippet.toLowerCase();
+  let m;
+  m=s.match(/(\d{1,2})(?:st|nd|rd|th)?\s+day\s+of\s+([a-z]+),?\s+(\d{2,4})/);
+  if(m&&MONTHS[m[2]]) return toISO(m[3],MONTHS[m[2]],m[1]);
+  m=s.match(/(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]+),?\s+(\d{2,4})/);
+  if(m&&MONTHS[m[2]]) return toISO(m[3],MONTHS[m[2]],m[1]);
+  m=s.match(/([a-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{2,4})/);
+  if(m&&MONTHS[m[1]]) return toISO(m[3],MONTHS[m[1]],m[2]);
+  m=s.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  if(m) return toISO(m[1],m[2],m[3]);
+  m=s.match(/(\d{1,2})[-/](\d{1,2})[-/](\d{2,4})/);
+  if(m) return toISO(m[3],m[2],m[1]);
+  return '';
+}
+function clauseSnippet(low,kw,len){
+  const i=low.search(kw);
+  if(i<0) return '';
+  return low.slice(i, i+(len||90));
+}
+
+function autofillFromText(raw){
+  SCAN_FINDINGS=[];
+  const text=raw.replace(/\s+/g,' ');
+  const low=text.toLowerCase();
+  let count=0;
+  const has=function(re){ return re.test(low); };
+
+  // ── DATES PULLED DIRECTLY FROM DOCUMENT ──
+  let eff=findDateIn(clauseSnippet(low,/effective (?:date|as of|from)|commenc(?:e|ing|ement)(?: date)?|with effect from|w\.e\.f\.?/,120));
+  if(eff) count+=fillField('fd-effective',eff,'Effective date');
+  let signed=findDateIn(clauseSnippet(low,/executed (?:on|as of|this)|signed (?:on|this)|dated (?:this|as of)?/,120));
+  if(signed) count+=fillField('fd-signed',signed,'Signed / executed date');
+  let issued=findDateIn(clauseSnippet(low,/issued (?:on|date)|date of issue/,120));
+  if(!issued){ issued=findDateIn(low.slice(0,160)); }
+  if(issued) count+=fillField('fd-issued',issued,'Issued date');
+  let expiry=findDateIn(clauseSnippet(low,/(?:expir(?:e|es|y|ation)|valid (?:until|up to|till|upto)|terminat(?:e|es|ion)? (?:on|date)|end date|until)/,120));
+  if(expiry) count+=fillField('fd-expiry',expiry,'Expiry / end date');
+  let renew=findDateIn(clauseSnippet(low,/renew(?:al|ed)? (?:date|on)|to be renewed (?:on|by)/,120));
+  if(renew) count+=fillField('fd-renewal',renew,'Renewal date');
+
+  // Derive expiry from "term of N years" + start date
+  if(!document.getElementById('fd-expiry').value){
+    const term=low.match(/term of (\d{1,3})[\s-]*(month|months|year|years)/)||
+               low.match(/(?:valid|in force|continue) for (?:a period of )?(\d{1,3})[\s-]*(month|months|year|years)/)||
+               low.match(/period of (\d{1,3})[\s-]*(year|years|month|months)/);
+    const start=document.getElementById('fd-effective').value||document.getElementById('fd-signed').value;
+    if(term&&start){
+      const dd=periodToDays(term[1]+' '+term[2]);
+      if(dd){ const ex=addDays(start,dd); if(ex){ count+=fillField('fd-expiry',ex,'Expiry (computed from term)'); } }
+    }
+  }
+
+  // ── DOCUMENT TYPE ──
+  count+=fillSelect('fd-type', /non-disclosure|confidentiality agreement|\bnda\b/.test(low)?'NDA':
+     /lease|tenancy|rent agreement|leave and licen[cs]e/.test(low)?'Lease Agreement':
+     /power of attorney/.test(low)?'Power of Attorney':
+     /memorandum of understanding|\bmou\b/.test(low)?'MoU':
+     /assignment of (intellectual property|ip)|ip assignment/.test(low)?'IP Assignment':
+     /compliance certificate|regulatory compliance/.test(low)?'Compliance':
+     /agreement|contract|deed/.test(low)?'Contract':'', 'Document type');
+
+  // ── GOVERNING LAW ──
+  let law='';
+  if(/laws? of india|indian law/.test(low)) law='Laws of India';
+  else if(/english law|laws? of england/.test(low)) law='English Law';
+  else if(/laws? of singapore/.test(low)) law='Laws of Singapore';
+  else { const m=low.match(/governed by(?: and construed in accordance with)?(?: the)? laws? of ([a-z ]{3,30})/); if(m) law='Laws of '+titleCase(m[1]); }
+  count+=fillField('fd-law',law,'Governing law');
+
+  // ── JURISDICTION ──
+  let jur='';
+  const jm=low.match(/(?:exclusive )?jurisdiction of (?:the )?courts? (?:at |in |of )?([a-z ]{3,30})/)||
+           low.match(/courts? (?:at|in|of) ([a-z ]{3,25}) shall have (?:exclusive )?jurisdiction/);
+  if(jm) jur=titleCase(jm[1]);
+  else { const cm=low.match(/([a-z ]{3,25}) high court/); if(cm) jur=titleCase(cm[1])+' High Court'; }
+  count+=fillField('fd-jurisdiction',jur,'Jurisdiction');
+
+  // ── COUNTERPARTY ──
+  const cpm=text.match(/between\s+(.{3,60}?)\s+(?:and|&)\s+(.{3,60}?)(?:\s+\(|,|\.|hereinafter|whereas)/i);
+  if(cpm){ const cand=cpm[2].trim(); if(cand&&cand.length<60) count+=fillField('fd-counterparty',cand,'Counter-party'); }
+
+  // ── NOTICE PERIOD ──
+  const np=low.match(/(\d{1,3})[\s-]*(day|days|week|weeks|month|months)['\s]*(?:prior |written |advance )*notice/)||
+           low.match(/notice period of (\d{1,3})[\s-]*(day|days|week|weeks|month|months)/)||
+           low.match(/(?:upon |by )giving (\d{1,3})[\s-]*(day|days|week|weeks|month|months)['\s]*notice/)||
+           low.match(/notice of (?:not less than )?(\d{1,3})[\s-]*(day|days|week|weeks|month|months)/);
+  if(np){ count+=fillField('fd-noticeperiod',pluralise(np[1],np[2].replace(/s?$/,'')),'Notice period'); }
+
+  // ── CURE PERIOD ──
+  const cp=low.match(/cure (?:such breach |the breach |the default |such default )?within (\d{1,3})[\s-]*(day|days|month|months)/)||
+           low.match(/(\d{1,3})[\s-]*(day|days)['\s]*cure period/)||
+           low.match(/remed(?:y|ied) (?:such breach |the breach )?within (\d{1,3})[\s-]*(day|days)/)||
+           low.match(/rectify[^.]{0,30}within (\d{1,3})[\s-]*(day|days)/);
+  if(cp){ count+=fillField('fd-cureperiod',pluralise(cp[1],cp[2].replace(/s?$/,''))+' after notice','Cure period'); }
+
+  // ── LOCK-IN / MIN TERM ──
+  const li=low.match(/lock[\s-]?in (?:period )?of (\d{1,3})[\s-]*(month|months|year|years)/)||
+           low.match(/minimum (?:term|period) of (\d{1,3})[\s-]*(month|months|year|years)/);
+  if(li){ count+=fillField('fd-lockin',pluralise(li[1],li[2].replace(/s?$/,'')),'Lock-in / minimum term'); }
+
+  // ── AUTO-RENEWAL ──
+  if(has(/automatically renew|auto-?renew|shall renew automatically|renewed automatically|deemed to be renewed|renew for (?:successive|further) (?:period|term)/)){ count+=fillSelect('fd-autorenewal','Yes','Auto-renewal'); }
+  else if(has(/shall not (?:be )?(?:automatically )?renew|no automatic renewal|not be renewed automatically/)){ count+=fillSelect('fd-autorenewal','No','Auto-renewal'); }
+
+  const oo=low.match(/(?:opt[\s-]?out|non-renewal)[^.]{0,40}?(\d{1,3})[\s-]*(day|days|month|months)/)||
+           low.match(/(\d{1,3})[\s-]*(day|days|month|months)[^.]{0,30}(?:prior to (?:expiry|renewal)|before (?:the )?(?:expiry|renewal))/);
+  if(oo){ count+=fillField('fd-optoutwindow',pluralise(oo[1],oo[2].replace(/s?$/,''))+' before expiry','Auto-renewal opt-out window'); }
+
+  // ── CONFIDENTIALITY ──
+  if(has(/(?:obligations? of )?confidential(?:ity)?[^.]{0,40}survive|survive (?:the )?(?:termination|expiry|expiration)/)){ count+=fillSelect('fd-confidentialitysurvives','Yes','Confidentiality survives termination'); }
+  const cd=low.match(/confidential(?:ity)?[^.]{0,50}?(?:for a period of |period of |for )(\d{1,2})[\s-]*(year|years|month|months)/);
+  if(cd){ count+=fillField('fd-confidentialityduration',pluralise(cd[1],cd[2].replace(/s?$/,'')),'Confidentiality duration'); }
+  else if(has(/perpetual(?:ly)?|in perpetuity/)&&has(/confidential/)){ count+=fillField('fd-confidentialityduration','Perpetual','Confidentiality duration'); }
+  if(has(/mutual (?:non-disclosure|confidentiality|nda)/)){ count+=fillSelect('fd-ndatype','Mutual','NDA type'); }
+
+  // ── NON-COMPETE / NON-SOLICIT ──
+  if(has(/non[\s-]?compete|shall not (?:directly or indirectly )?(?:compete|engage in any competing|carry on)/)){
+    count+=fillSelect('fd-noncompete','Yes','Non-compete clause');
+    const ncs=low.match(/(?:for a period of |period of )(\d{1,2})[\s-]*(year|years|month|months)[^.]{0,40}(?:within|in|throughout) ([a-z ]{3,25})/);
+    if(ncs){ count+=fillField('fd-noncompetescope',titleCase(ncs[3])+', '+pluralise(ncs[1],ncs[2].replace(/s?$/,''))+' post-termination','Non-compete scope'); }
+  }
+  if(has(/non[\s-]?solicit|(?:shall |will )?not solicit/)){
+    const emp=has(/solicit[^.]{0,40}employee/), cli=has(/solicit[^.]{0,40}(client|customer)/);
+    count+=fillSelect('fd-nonsolicitation', emp&&cli?'Yes — Both':emp?'Yes — Employees':cli?'Yes — Clients':'No','Non-solicitation');
+  }
+
+  // ── IP OWNERSHIP ──
+  if(has(/intellectual property|\bip\b|work product/)){
+    if(has(/shall (?:vest in|belong to|be owned by) the company|assign(?:ed|s)? (?:all|any) (?:its )?(?:rights|intellectual property) to the company/)){ count+=fillSelect('fd-ipownership','Assigned to company','IP ownership'); }
+    else if(has(/work (?:product|made for hire)|owned by (?:the )?client/)){ count+=fillSelect('fd-ipownership','Client','IP ownership'); }
+    else if(has(/licen[cs]e(?:d)? (?:to|under)|grants? (?:a )?licen[cs]e/)){ count+=fillSelect('fd-ipownership','Licensed only','IP ownership'); }
+  }
+
+  // ── DATA PROTECTION ──
+  if(has(/gdpr|general data protection regulation/)){ count+=fillSelect('fd-dataprotection',has(/dpdp|pdpb|personal data protection act/)?'Both':'GDPR','Data protection'); }
+  else if(has(/dpdp|pdpb|personal data protection|digital personal data/)){ count+=fillSelect('fd-dataprotection','PDPB / DPDPA','Data protection'); }
+  if(has(/return (?:or destroy|and destroy|all confidential)/)){ count+=fillSelect('fd-datareturn','Both options','Data return / destruction'); }
+  else if(has(/destroy (?:all )?confidential|destruction of/)){ count+=fillSelect('fd-datareturn','Destroy on termination','Data return / destruction'); }
+  else if(has(/return (?:all )?(?:confidential|documents|materials)/)){ count+=fillSelect('fd-datareturn','Return on termination','Data return / destruction'); }
+
+  // ── TERMINATION ──
+  if(has(/terminate (?:this agreement )?(?:for convenience|without cause|without assigning any reason|at its sole discretion)/)){ count+=fillSelect('fd-termconvenience','Yes — either party','Termination for convenience'); }
+  if(has(/(?:material breach|for cause|event of (?:a )?(?:material )?breach|in case of (?:any )?breach|breach of (?:this|any) (?:agreement|term|obligation))/)&&has(/terminat/)){ count+=fillSelect('fd-termcause', has(/cure|remed|rectif/)?'Yes — with cure period':'Yes — immediate','Termination for cause'); }
+  if(has(/insolvency|bankrupt|winding up|liquidation|insolvent/)){ count+=fillSelect('fd-terminsolvency','Yes','Termination for insolvency'); }
+
+  // ── CHANGE OF CONTROL ──
+  if(has(/change of control/)){
+    if(has(/prior (?:written )?consent[^.]{0,40}change of control/)||has(/change of control[^.]{0,40}consent/)){ count+=fillSelect('fd-changeofcontrol','Consent required','Change of control'); }
+    else if(has(/terminate[^.]{0,40}change of control|change of control[^.]{0,40}terminate/)){ count+=fillSelect('fd-changeofcontrol','Right to terminate','Change of control'); }
+    else { count+=fillSelect('fd-changeofcontrol','Notify only','Change of control'); }
+  }
+
+  // ── ASSIGNMENT ──
+  if(has(/shall not (?:assign|be assignable)|may not (?:be )?assign|not assignable/)){ count+=fillSelect('fd-assignment','Non-assignable','Assignment'); }
+  else if(has(/assign[^.]{0,40}prior (?:written )?consent/)){ count+=fillSelect('fd-assignment','Assignable with consent','Assignment'); }
+  else if(has(/may (?:freely )?assign/)){ count+=fillSelect('fd-assignment','Assignable freely','Assignment'); }
+
+  // ── SUBCONTRACTING ──
+  if(has(/shall not subcontract|not permitted to subcontract|no subcontract/)){ count+=fillSelect('fd-subcontracting','Not permitted','Subcontracting'); }
+  else if(has(/subcontract[^.]{0,40}consent/)){ count+=fillSelect('fd-subcontracting','Permitted with consent','Subcontracting'); }
+  else if(has(/may subcontract/)){ count+=fillSelect('fd-subcontracting','Permitted','Subcontracting'); }
+
+  // ── AUDIT / FORCE MAJEURE / ANTI-BRIBERY ──
+  if(has(/right to audit|audit rights|shall have the right to (?:inspect and )?audit|right to inspect/)){ count+=fillSelect('fd-auditrights','Yes','Audit rights'); }
+  if(has(/force majeure|act of god|circumstances beyond.{0,20}control/)){ count+=fillSelect('fd-forcemajeure','Yes','Force majeure'); }
+  if(has(/anti-?bribery|anti-?corruption|prevention of corruption|fcpa|uk bribery act|bribery act/)){ count+=fillSelect('fd-antibribery','Yes','Anti-bribery clause'); }
+
+  // ── DISPUTE RESOLUTION ──
+  if(has(/arbitrat/)){
+    if(has(/mediation/)&&has(/negotiat/)){ count+=fillSelect('fd-disputeresolution','Negotiation → Mediation → Arbitration','Dispute resolution'); }
+    else if(has(/negotiat|amicabl/)){ count+=fillSelect('fd-disputeresolution','Negotiation → Arbitration','Dispute resolution'); }
+    else { count+=fillSelect('fd-disputeresolution','Arbitration','Dispute resolution'); }
+    let inst=has(/\bsiac\b|singapore international arbitration/)?'SIAC':has(/\bicc\b|international chamber of commerce/)?'ICC':has(/\bdiac\b/)?'DIAC':has(/\blcia\b/)?'LCIA':has(/arbitration and conciliation act/)?'Ad hoc (Arb. & Concil. Act, 1996)':'';
+    if(inst){ count+=fillField('fd-arbitrationinstitution',inst,'Arbitration institution'); }
+    if(has(/sole arbitrator|one \(1\) arbitrator|a single arbitrator/)){ count+=fillSelect('fd-arbitratorcount','1','No. of arbitrators'); }
+    else if(has(/three \(3\) arbitrators|three arbitrators|panel of (?:three|3)/)){ count+=fillSelect('fd-arbitratorcount','3','No. of arbitrators'); }
+    const sm=low.match(/seat (?:and venue )?of arbitration (?:shall be |is |at |will be )?([a-z]+(?:\s[a-z]+)?)/)||low.match(/arbitration (?:shall be held |seated |shall take place )(?:at|in) ([a-z]+(?:\s[a-z]+)?)/)||low.match(/venue (?:of arbitration )?(?:shall be |is )([a-z]+(?:\s[a-z]+)?)/);
+    if(sm){ let seat=sm[1].replace(/\b(under|in|at|the|shall|with|and|as|per)\b.*$/,'').trim(); if(seat.length>=3) count+=fillField('fd-arbitrationseat',titleCase(seat),'Arbitration seat'); }
+  } else if(has(/mediation/)){ count+=fillSelect('fd-disputeresolution','Mediation','Dispute resolution'); }
+  else if(has(/litigation|courts? (?:shall|will) (?:have|adjudicate)/)){ count+=fillSelect('fd-disputeresolution','Litigation','Dispute resolution'); }
+
+  // ── FINANCIAL ──
+  const money='((?:rs\\.?|inr|₹|usd|us\\$|\\$|eur|€|gbp|£)\\s?[\\d,]+(?:\\.\\d+)?(?:\\s?(?:crore|crores|lakh|lakhs|million|mn|billion|bn|thousand))?)';
+  const fmtMoney=function(s){ return s.trim().replace(/^(rs\.?|inr|usd|us\$|eur|gbp)/i,function(m){ const u=m.toLowerCase(); return u.indexOf('rs')===0?'Rs.':m.toUpperCase(); }); };
+  const lc=low.match(new RegExp('liability[^.]{0,70}(?:shall not exceed|capped at|limited to|not exceed)[^.]{0,30}?(?:'+money+'|(\\d+)\\s*months?[\\s\']*(?:fees|charges))'));
+  if(lc){ count+=fillField('fd-liabilitycap',lc[1]?fmtMoney(lc[1]):(lc[2]+' months fees'),'Liability cap'); }
+  const ld=low.match(/liquidated damages[^.]{0,50}?(\d+(?:\.\d+)?\s*%[^.]{0,30})/)||low.match(/(\d+(?:\.\d+)?\s*%[^.]{0,20})(?:as|by way of) liquidated damages/);
+  if(ld){ count+=fillField('fd-liquidateddamages',ld[1].trim(),'Liquidated damages'); }
+  const lpi=low.match(/interest[^.]{0,40}?(\d+(?:\.\d+)?\s*%)[^.]{0,20}(?:per annum|p\.a\.|annum|per month|per mensem)/);
+  if(lpi){ count+=fillField('fd-latepaymentinterest',lpi[1].replace(/\s+/g,'')+(/per month|per mensem/.test(low)?' p.m.':' p.a.'),'Late payment interest'); }
+  const pt=low.match(/net (\d{1,3})\s*days/)||low.match(/within (\d{1,3}) days of (?:invoice|receipt|the date of invoice)/);
+  if(pt){ count+=fillField('fd-paymentterms','Net '+pt[1],'Payment terms'); }
+  if(has(/payable monthly|per month|monthly installment|each month/)){ count+=fillSelect('fd-paymentfreq','Monthly','Payment frequency'); }
+  else if(has(/payable quarterly|per quarter|each quarter/)){ count+=fillSelect('fd-paymentfreq','Quarterly','Payment frequency'); }
+  else if(has(/payable annually|per annum|each year|yearly/)){ count+=fillSelect('fd-paymentfreq','Annually','Payment frequency'); }
+  else if(has(/milestone/)){ count+=fillSelect('fd-paymentfreq','Milestone-based','Payment frequency'); }
+  else if(has(/one[\s-]?time|lump sum/)){ count+=fillSelect('fd-paymentfreq','One-time','Payment frequency'); }
+  const cv=low.match(new RegExp('(?:total (?:contract )?value|total consideration|consideration of|contract price|aggregate (?:value|amount))[^.]{0,30}?'+money));
+  if(cv){ count+=fillField('fd-tcv',fmtMoney(cv[1]),'Contract value (TCV)'); }
+  const rt=low.match(new RegExp('retainer[^.]{0,30}?'+money));
+  if(rt){ count+=fillField('fd-retainer',fmtMoney(rt[1]),'Retainer amount'); }
+  const sd=low.match(new RegExp('security deposit[^.]{0,30}?'+money));
+  if(sd){ count+=fillField('fd-securitydeposit',fmtMoney(sd[1]),'Security deposit'); }
+  if(has(/₹|inr|rs\.?\s?\d|rupees/)){ count+=fillField('fd-currency','INR','Currency'); }
+  else if(has(/\$|usd|us dollars/)){ count+=fillField('fd-currency','USD','Currency'); }
+  else if(has(/€|eur|euros/)){ count+=fillField('fd-currency','EUR','Currency'); }
+  else if(has(/£|gbp|pounds sterling/)){ count+=fillField('fd-currency','GBP','Currency'); }
+  if(has(/escalat/)){
+    const pe=low.match(/escalat(?:e|ion)[^.]{0,40}?(\d+(?:\.\d+)?\s*%[^.]{0,25})/);
+    count+=fillField('fd-priceescalation', pe?pe[1].trim():(has(/cpi|consumer price index/)?'CPI-linked':'Yes'),'Price escalation');
+  }
+
+  // ── SLA / LIMITATION / STATUTES / REGULATORS / SURVIVAL / EXIT ──
+  const sla=low.match(/(\d{1,3}(?:\.\d+)?\s*%)\s*uptime/)||low.match(/uptime of (\d{1,3}(?:\.\d+)?\s*%)/);
+  if(sla){ count+=fillField('fd-sla',sla[1].replace(/\s+/g,'')+' uptime','SLA / KPI'); }
+  const lim=low.match(/(?:claim|limitation|action)[^.]{0,50}?within (\d{1,2})[\s-]*(year|years|month|months)/);
+  if(lim){ count+=fillField('fd-limitationperiod',pluralise(lim[1],lim[2].replace(/s?$/,''))+' from breach','Limitation period'); }
+  const acts=[];
+  [['companies act','Companies Act, 2013'],['indian contract act|contract act','Indian Contract Act, 1872'],['transfer of property act','Transfer of Property Act'],['fema|foreign exchange management','FEMA'],['gst|goods and services tax','GST'],['income[\\s-]?tax act','Income-tax Act'],['sebi','SEBI Regulations'],['arbitration and conciliation act','Arbitration & Conciliation Act, 1996'],['llp act|limited liability partnership','LLP Act, 2008'],['rent control','Rent Control Act'],['information technology act','IT Act, 2000']].forEach(function(p){ if(new RegExp(p[0]).test(low)) acts.push(p[1]); });
+  if(acts.length){ count+=fillField('fd-statutes',acts.join(', '),'Applicable statutes'); }
+  const regs=[];
+  ['RBI','SEBI','DGFT','MCA','ROC','CCI','APEDA','FSSAI','RERA'].forEach(function(r){ if(new RegExp('\\b'+r+'\\b').test(text)) regs.push(r); });
+  if(regs.length){ count+=fillField('fd-regulatoryapprovals',regs.join(', '),'Regulatory approvals'); }
+  if(has(/survive (?:the )?(?:termination|expiry)/)){
+    const sv=[];
+    if(has(/confidential/)) sv.push('Confidentiality');
+    if(has(/intellectual property|\bip\b/)) sv.push('IP');
+    if(has(/indemnif/)) sv.push('Indemnity');
+    if(has(/limitation of liability/)) sv.push('Liability');
+    if(sv.length) count+=fillField('fd-survivalclauses',sv.join(', '),'Survival clauses');
+  }
+  const ext=low.match(/transition[^.]{0,30}?(\d{1,3})[\s-]*(day|days|month|months)/)||low.match(/handover[^.]{0,30}?(\d{1,3})[\s-]*(day|days|month|months)/);
+  if(ext){ count+=fillField('fd-exitassistance',pluralise(ext[1],ext[2].replace(/s?$/,''))+' handover','Exit assistance'); }
+
+  return count;
+}
+
+// ── AUTO-CALCULATE DATES ──────────────────────────────────────────────
+// Parses "30 days", "2 months", "1 year", "6 weeks" → number of days
+function periodToDays(str){
+  if(!str) return null;
+  const m=String(str).toLowerCase().match(/(\d{1,4})\s*(day|days|week|weeks|month|months|year|years)/);
+  if(!m) return null;
+  const n=parseInt(m[1]); const u=m[2];
+  if(u.indexOf('day')===0) return n;
+  if(u.indexOf('week')===0) return n*7;
+  if(u.indexOf('month')===0) return n*30;
+  if(u.indexOf('year')===0) return n*365;
+  return null;
+}
+function addDays(dateStr,days){
+  if(!dateStr) return '';
+  const dt=new Date(dateStr+'T00:00:00');
+  if(isNaN(dt)) return '';
+  dt.setDate(dt.getDate()+days);
+  return dt.toISOString().split('T')[0];
+}
+// Recalculate derived dates from the dates/periods entered or detected.
+function recalcDates(){
+  const gv=function(id){ return document.getElementById(id).value; };
+  const expiry=gv('fd-expiry');
+  const effective=gv('fd-effective');
+  const noticePeriod=gv('fd-noticeperiod');
+  const curePeriod=gv('fd-cureperiod');
+  const lockin=gv('fd-lockin');
+  const optout=gv('fd-optoutwindow');
+
+  const npDays=periodToDays(noticePeriod);
+  if(expiry&&npDays!==null){ setIfEmpty('fd-noticedate',addDays(expiry,-npDays)); }
+
+  const cpDays=periodToDays(curePeriod);
+  if(cpDays!==null){ setIfEmpty('fd-curedate',addDays(todayStr(),cpDays)); }
+
+  const liDays=periodToDays(lockin);
+  if(effective&&liDays!==null){ setIfEmpty('fd-lockindate',addDays(effective,liDays)); }
+
+  const ooDays=periodToDays(optout);
+  if(expiry&&ooDays!==null){ setIfEmpty('fd-escalationdate',addDays(expiry,-ooDays)); }
+
+  if(expiry&&!gv('fd-renewal')){ setIfEmpty('fd-renewal',addDays(expiry,-60)); }
+}
+const ALL_DOC_FIELDS = [
+  'title','ref','counterparty','counterpartyreg','signatory','advocate',
+  'issued','signed','effective','expiry','renewal','reviewed',
+  'gracedate','curedate','escalationdate','lockindate','milestonedate','paymentdate',
+  'noticedate','noticeperiod','optoutwindow','lockin',
+  'tcv','currency','paymentterms','retainer','securitydeposit','liabilitycap',
+  'liquidateddamages','latepaymentinterest','revshare','priceescalation','performancebond',
+  'confidentialityduration','noncompetescope',
+  'cureperiod','exitassistance','survivalclauses',
+  'sla','reporting','insurance',
+  'law','jurisdiction','arbitrationinstitution','arbitrationseat','statutes','regulatoryapprovals','limitationperiod',
+  'notes'
+];
+const ALL_DOC_SELECTS = [
+  'type','status','compliance','priority','year',
+  'autorenewal','renewalterms','paymentfreq',
+  'ndatype','confidentialitysurvives','ipownership','noncompete','nonsolicitation','dataprotection','datareturn',
+  'termconvenience','termcause','terminsolvency','changeofcontrol',
+  'auditrights','subcontracting','assignment',
+  'disputeresolution','arbitratorcount','forcemajeure','antibribery'
+];
+function clearDocForm(){
+  ALL_DOC_FIELDS.forEach(k=>{ const el=document.getElementById('fd-'+k); if(el) el.value=''; });
+  ALL_DOC_SELECTS.forEach(k=>{ const el=document.getElementById('fd-'+k); if(el) el.selectedIndex=0; });
+  document.getElementById('fd-type').value='NDA';
+  document.getElementById('fd-status').value='Pending';
+  document.getElementById('fd-compliance').value='N/A';
+  document.getElementById('fd-priority').value='Normal';
+  const years=getYears();
+  const latestYear=years.length?years[0]:'2025-26';
+  const yrSel=document.getElementById('fd-year');
+  if(yrSel){
+    const opts=Array.from(yrSel.options).map(o=>o.value);
+    if(!opts.includes(latestYear)){ const opt=document.createElement('option'); opt.value=latestYear; opt.textContent=latestYear; yrSel.appendChild(opt); }
+    yrSel.value=latestYear;
+  }
+}
+function populateClientSel(){
+  const sel=document.getElementById('fd-client');
+  sel.innerHTML=CLIENTS.map(c=>'<option value="'+c.id+'">'+c.name+'</option>').join('');
+  if(editDocClientId) sel.value=editDocClientId;
+}
+function saveDoc(){
+  const title=document.getElementById('fd-title').value.trim();
+  if(!title){ showToast('Document title is required.'); return; }
+  const cId=parseInt(document.getElementById('fd-client').value);
+  const c=CLIENTS.find(x=>x.id===cId);
+  if(!c){ showToast('Please select a client.'); return; }
+  recalcDates(); // ensure derived dates are computed before saving
+  const obj={title};
+  ALL_DOC_FIELDS.filter(k=>k!=='title').forEach(k=>{ const el=document.getElementById('fd-'+k); if(el) obj[k]=el.value; });
+  ALL_DOC_SELECTS.forEach(k=>{ const el=document.getElementById('fd-'+k); if(el) obj[k]=el.value; });
+  // normalise legacy key names used in table/card renders
+  obj.type=obj.type||'NDA';
+  obj.status=obj.status||'Pending';
+  obj.compliance=obj.compliance||'N/A';
+  obj.priority=obj.priority||'Normal';
+  obj.year=obj.year||(getYears()[0]||'2025-26');
+  // Attach uploaded file
+  if(attachedFile) obj.file=attachedFile;
+  if(editDocId){ const idx=c.docs.findIndex(x=>x.id===editDocId); obj.id=editDocId; if(!attachedFile&&c.docs[idx].file) obj.file=c.docs[idx].file; c.docs[idx]=obj; showToast('Document updated.'); }
+  else { obj.id=Date.now(); c.docs.push(obj); openClients.add(cId); showToast('Document added.'); }
+  saveData(); closeDocModal(); renderAll();
+}
+function delDoc(cId,dId){
+  if(!confirm('Delete this document? This cannot be undone.')) return;
+  const c=CLIENTS.find(x=>x.id===cId); c.docs=c.docs.filter(d=>d.id!==dId);
+  saveData(); showToast('Deleted.'); renderAll();
+}
+
+// ── CLIENT MODAL ──────────────────────────────────────────────────────
+function openAddClientModal(){
+  if(currentRole==='viewer') return;
+  ['fc-name','fc-type','fc-ref','fc-adv'].forEach(id=>document.getElementById(id).value='');
+  syncYearDropdown('fc-year');
+  const years=getYears();
+  document.getElementById('fc-year').value=years.length?years[0]:'2025-26';
+  document.getElementById('clientModal').classList.add('open');
+}
+function closeClientModal(){ document.getElementById('clientModal').classList.remove('open'); }
+function saveClient(){
+  const name=document.getElementById('fc-name').value.trim();
+  if(!name){ showToast('Client name is required.'); return; }
+  const newId=Date.now();
+  CLIENTS.push({ id:newId, name, type:document.getElementById('fc-type').value||'Individual', ref:document.getElementById('fc-ref').value, advocate:document.getElementById('fc-adv').value, year:document.getElementById('fc-year').value, docs:[] });
+  openClients.add(newId);
+  openYears.add(document.getElementById('fc-year').value);
+  saveData(); closeClientModal(); showToast('Client added.'); renderAll();
+}
+
+// ── MODAL BACKDROP CLOSE ──────────────────────────────────────────────
+['docModal','clientModal','pwModal','fyModal'].forEach(id=>{
+  document.getElementById(id).addEventListener('click',function(e){ if(e.target===this) this.classList.remove('open'); });
+});
+
+// ── UPLOAD: DRAG & DROP + AUTO DATE RECALC ────────────────────────────
+(function(){
+  const uz=document.getElementById('uploadZone');
+  if(uz){
+    ['dragenter','dragover'].forEach(ev=>uz.addEventListener(ev,function(e){ e.preventDefault(); e.stopPropagation(); uz.classList.add('dragover'); }));
+    ['dragleave','drop'].forEach(ev=>uz.addEventListener(ev,function(e){ e.preventDefault(); e.stopPropagation(); uz.classList.remove('dragover'); }));
+    uz.addEventListener('drop',function(e){
+      const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+      if(f){ const inp=document.getElementById('fd-file'); const dt=new DataTransfer(); dt.items.add(f); inp.files=dt.files; handleFileUpload({target:inp}); }
+    });
+  }
+  // Recalculate derived dates whenever a driving field changes
+  ['fd-expiry','fd-effective','fd-noticeperiod','fd-cureperiod','fd-lockin'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.addEventListener('change',recalcDates);
+  });
+})();
+
+// ── PRINT ─────────────────────────────────────────────────────────────
+function doPrint(){
+  // Save current open state
+  const prevYears=new Set(openYears);
+  const prevClients=new Set(openClients);
+  // Expand everything
+  getYears().forEach(y=>openYears.add(y));
+  CLIENTS.forEach(c=>openClients.add(c.id));
+  renderAll();
+  // Small delay to let DOM update, then print
+  setTimeout(function(){
+    window.print();
+    // Restore previous state after print dialog
+    setTimeout(function(){
+      openYears.clear(); prevYears.forEach(y=>openYears.add(y));
+      openClients.clear(); prevClients.forEach(id=>openClients.add(id));
+      renderAll();
+    }, 500);
+  }, 150);
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────────
+function showToast(msg){ const t=document.getElementById('toastBar'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500); }
+
+// ── DEFAULT DATA ──────────────────────────────────────────────────────
+function getDefaultData(){
+  return [
+    {id:1,name:'Arjun Sharma',type:'Pvt. Ltd. Co.',ref:'VC/2025/C-001',advocate:'Adv. R. Mehta',year:'2025-26',docs:[
+      {id:101,title:'Non-Disclosure Agreement - TechCo',type:'NDA',ref:'VC/2025/NDA-001',year:'2025-26',status:'Completed',compliance:'Compliant',priority:'Normal',issued:'2025-01-10',signed:'2025-01-15',effective:'2025-01-15',expiry:'2027-01-14',renewal:'2026-12-01',reviewed:'2025-04-10',noticedate:'',noticeperiod:'30 days',law:'Laws of India',jurisdiction:'Delhi High Court',advocate:'Adv. R. Mehta',counterparty:'TechCo Pvt. Ltd.',notes:'Mutual NDA.'},
+      {id:102,title:'Founders Shareholders Agreement',type:'Contract',ref:'VC/2025/CA-002',year:'2025-26',status:'Under review',compliance:'At risk',priority:'High',issued:'2025-06-01',signed:'',effective:'',expiry:'',renewal:'',reviewed:'2025-06-20',noticedate:'',noticeperiod:'60 days',law:'Laws of India',jurisdiction:'Delhi High Court',advocate:'Adv. R. Mehta',counterparty:'Co-founders',notes:'Awaiting counter-party sign-off.'},
+      {id:103,title:'IP Assignment Deed',type:'IP Assignment',ref:'VC/2025/IP-003',year:'2025-26',status:'Pending',compliance:'N/A',priority:'High',issued:'2025-07-01',signed:'',effective:'',expiry:'',renewal:'',reviewed:'',noticedate:'',noticeperiod:'',law:'Laws of India',jurisdiction:'Delhi',advocate:'Adv. R. Mehta',counterparty:'Arjun Sharma',notes:'Pre-incorporation IP to company.'}
+    ]},
+    {id:2,name:'Priya Nair',type:'Individual',ref:'VC/2024/C-002',advocate:'Adv. K. Iyer',year:'2024-25',docs:[
+      {id:201,title:'Employment Contract',type:'Contract',ref:'VC/2024/CA-010',year:'2024-25',status:'Active',compliance:'Compliant',priority:'Normal',issued:'2024-10-25',signed:'2024-11-01',effective:'2024-11-01',expiry:'',renewal:'',reviewed:'2025-04-01',noticedate:'',noticeperiod:'90 days',law:'Laws of India',jurisdiction:'Mumbai',advocate:'Adv. K. Iyer',counterparty:'Employer Co.',notes:''},
+      {id:202,title:'Non-Compete Agreement',type:'NDA',ref:'VC/2024/NDA-011',year:'2024-25',status:'Expired',compliance:'Non-compliant',priority:'Normal',issued:'2024-05-01',signed:'2024-05-05',effective:'2024-05-05',expiry:'2025-05-04',renewal:'',reviewed:'2024-11-01',noticedate:'2025-04-05',noticeperiod:'30 days',law:'Laws of India',jurisdiction:'Mumbai',advocate:'Adv. K. Iyer',counterparty:'Priya Nair',notes:'Expired - renewal under consideration.'}
+    ]},
+    {id:3,name:'Ratan Exports Pvt. Ltd.',type:'Export Firm',ref:'VC/2025/C-003',advocate:'Adv. S. Verma',year:'2025-26',docs:[
+      {id:301,title:'International Distributor Agreement',type:'Contract',ref:'VC/2025/CA-015',year:'2025-26',status:'Completed',compliance:'Compliant',priority:'Normal',issued:'2025-05-01',signed:'2025-06-01',effective:'2025-06-01',expiry:'2027-05-31',renewal:'2027-03-01',reviewed:'2025-06-01',noticedate:'',noticeperiod:'60 days',law:'Laws of India',jurisdiction:'Delhi',advocate:'Adv. S. Verma',counterparty:'Global Dist. LLC',notes:''},
+      {id:302,title:'MoU - Global Logistics',type:'MoU',ref:'VC/2025/MOU-003',year:'2025-26',status:'Completed',compliance:'Compliant',priority:'Normal',issued:'2025-08-10',signed:'2025-09-01',effective:'2025-09-01',expiry:'2026-09-01',renewal:'2026-07-15',reviewed:'2025-09-01',noticedate:'',noticeperiod:'30 days',law:'Laws of India',jurisdiction:'Mumbai',advocate:'Adv. S. Verma',counterparty:'FastFreight Co.',notes:'To convert to binding contract Q1 2026.'},
+      {id:303,title:'Annual Compliance Certificate - DGFT',type:'Compliance',ref:'VC/2025/COMP-007',year:'2025-26',status:'Under review',compliance:'At risk',priority:'Urgent',issued:'2025-05-01',signed:'',effective:'',expiry:'2026-06-30',renewal:'',reviewed:'2025-06-01',noticedate:'2026-06-01',noticeperiod:'30 days',law:'DGFT Regulations',jurisdiction:'DGFT - New Delhi',advocate:'Adv. S. Verma',counterparty:'DGFT',notes:'Under review.'}
+    ]},
+    {id:4,name:'Meera Kapoor',type:'LLP',ref:'VC/2024/C-004',advocate:'Adv. D. Gupta',year:'2024-25',docs:[
+      {id:401,title:'LLP Partnership Deed',type:'Contract',ref:'VC/2024/CA-020',year:'2024-25',status:'Completed',compliance:'Compliant',priority:'Normal',issued:'2024-06-20',signed:'2024-07-01',effective:'2024-07-01',expiry:'',renewal:'',reviewed:'2025-01-15',noticedate:'',noticeperiod:'90 days',law:'LLP Act, 2008',jurisdiction:'ROC - Delhi',advocate:'Adv. D. Gupta',counterparty:'Partners',notes:'Registered with ROC.'},
+      {id:402,title:'Commercial Office Lease',type:'Lease Agreement',ref:'VC/2024/LA-004',year:'2024-25',status:'Pending',compliance:'N/A',priority:'Normal',issued:'2025-08-01',signed:'',effective:'',expiry:'2028-08-31',renewal:'2028-05-01',reviewed:'',noticedate:'',noticeperiod:'60 days',law:'Transfer of Property Act',jurisdiction:'Delhi',advocate:'Adv. D. Gupta',counterparty:'Landlord Co.',notes:'Under negotiation.'}
+    ]},
+    {id:5,name:'Vikram Singh',type:'HNI / Promoter',ref:'VC/2025/C-005',advocate:'Adv. R. Mehta',year:'2025-26',docs:[
+      {id:501,title:'General Power of Attorney',type:'Power of Attorney',ref:'VC/2025/POA-001',year:'2025-26',status:'Active',compliance:'Compliant',priority:'Normal',issued:'2025-01-05',signed:'2025-01-10',effective:'2025-01-10',expiry:'2026-01-09',renewal:'2025-11-10',reviewed:'2025-04-01',noticedate:'2025-11-10',noticeperiod:'60 days',law:'Powers of Attorney Act',jurisdiction:'Delhi',advocate:'Adv. R. Mehta',counterparty:'Authorised Agent',notes:'Registered PoA.'},
+      {id:502,title:'Angel Investment Agreement',type:'Contract',ref:'VC/2025/CA-025',year:'2025-26',status:'Under review',compliance:'At risk',priority:'High',issued:'2025-06-15',signed:'',effective:'',expiry:'',renewal:'',reviewed:'2025-07-01',noticedate:'',noticeperiod:'30 days',law:'Laws of India / SEBI',jurisdiction:'Delhi',advocate:'Adv. R. Mehta',counterparty:'Startup ABC',notes:'SEBI review pending.'}
+    ]},
+    {id:6,name:'Sunita Infrastructure Ltd.',type:'Public Ltd.',ref:'VC/2025/C-006',advocate:'Adv. P. Rao',year:'2025-26',docs:[
+      {id:601,title:'EPC Construction Contract',type:'Contract',ref:'VC/2025/CA-030',year:'2025-26',status:'Active',compliance:'Compliant',priority:'High',issued:'2024-12-01',signed:'2025-01-01',effective:'2025-01-01',expiry:'2027-06-30',renewal:'',reviewed:'2025-06-01',noticedate:'',noticeperiod:'90 days',law:'Laws of India',jurisdiction:'Bombay High Court',advocate:'Adv. P. Rao',counterparty:'Builder Corp.',notes:''},
+      {id:602,title:'Industrial Land Lease',type:'Lease Agreement',ref:'VC/2025/LA-008',year:'2025-26',status:'Under review',compliance:'At risk',priority:'High',issued:'2025-08-01',signed:'',effective:'',expiry:'2055-07-31',renewal:'',reviewed:'2025-08-15',noticedate:'',noticeperiod:'180 days',law:'Transfer of Property Act',jurisdiction:'Maharashtra',advocate:'Adv. P. Rao',counterparty:'MIDC',notes:'Pending MIDC approval.'},
+      {id:603,title:'Quarterly Compliance - MCA',type:'Compliance',ref:'VC/2025/COMP-015',year:'2025-26',status:'Pending',compliance:'At risk',priority:'Urgent',issued:'2025-06-01',signed:'',effective:'',expiry:'2025-06-25',renewal:'',reviewed:'',noticedate:'2025-06-20',noticeperiod:'5 days',law:'Companies Act, 2013',jurisdiction:'MCA - ROC',advocate:'Adv. P. Rao',counterparty:'MCA',notes:'URGENT.'},
+      {id:604,title:'NDA - Sub-contractor',type:'NDA',ref:'VC/2025/NDA-020',year:'2025-26',status:'Completed',compliance:'Compliant',priority:'Normal',issued:'2025-03-10',signed:'2025-04-01',effective:'2025-04-01',expiry:'2027-03-31',renewal:'',reviewed:'2025-04-01',noticedate:'',noticeperiod:'30 days',law:'Laws of India',jurisdiction:'Mumbai',advocate:'Adv. P. Rao',counterparty:'SubCon Works',notes:''}
+    ]},
+    {id:7,name:'TechNova Solutions',type:'Startup / Pvt. Ltd.',ref:'VC/2025/C-007',advocate:'Adv. A. Bhatt',year:'2025-26',docs:[
+      {id:701,title:'SaaS Master Service Agreement',type:'Contract',ref:'VC/2025/CA-035',year:'2025-26',status:'Active',compliance:'Compliant',priority:'Normal',issued:'2025-01-15',signed:'2025-02-28',effective:'2025-03-01',expiry:'2028-02-28',renewal:'2027-12-01',reviewed:'2025-05-01',noticedate:'',noticeperiod:'60 days',law:'Laws of India',jurisdiction:'Bangalore',advocate:'Adv. A. Bhatt',counterparty:'Enterprise Client',notes:''},
+      {id:702,title:'IP Assignment - Founders to Company',type:'IP Assignment',ref:'VC/2025/IP-005',year:'2025-26',status:'Completed',compliance:'Compliant',priority:'High',issued:'2025-02-20',signed:'2025-03-01',effective:'2025-03-01',expiry:'',renewal:'',reviewed:'2025-03-01',noticedate:'',noticeperiod:'',law:'Patents Act',jurisdiction:'Bangalore',advocate:'Adv. A. Bhatt',counterparty:'Founders',notes:''},
+      {id:703,title:'Series A Investor NDA',type:'NDA',ref:'VC/2025/NDA-025',year:'2025-26',status:'Pending',compliance:'N/A',priority:'High',issued:'2025-06-10',signed:'',effective:'',expiry:'',renewal:'',reviewed:'',noticedate:'',noticeperiod:'15 days',law:'Laws of India',jurisdiction:'Bangalore',advocate:'Adv. A. Bhatt',counterparty:'VC Fund XYZ',notes:'NDA before sharing financials.'}
+    ]},
+    {id:8,name:'Farhan Ahmed',type:'Individual',ref:'VC/2024/C-008',advocate:'Adv. K. Iyer',year:'2024-25',docs:[
+      {id:801,title:'Residential Property Lease',type:'Lease Agreement',ref:'VC/2024/LA-012',year:'2024-25',status:'Expired',compliance:'Non-compliant',priority:'High',issued:'2024-11-01',signed:'2024-12-01',effective:'2024-12-01',expiry:'2025-12-31',renewal:'',reviewed:'2025-09-01',noticedate:'2025-11-01',noticeperiod:'60 days',law:'Rent Control Act',jurisdiction:'Delhi',advocate:'Adv. K. Iyer',counterparty:'Landlord',notes:'Renewal underway.'},
+      {id:802,title:'MoU - Joint Venture Partner',type:'MoU',ref:'VC/2024/MOU-008',year:'2024-25',status:'Under review',compliance:'At risk',priority:'Normal',issued:'2024-07-15',signed:'',effective:'',expiry:'',renewal:'',reviewed:'2024-08-01',noticedate:'',noticeperiod:'30 days',law:'Laws of India',jurisdiction:'Delhi',advocate:'Adv. K. Iyer',counterparty:'JV Partner Co.',notes:'Binding term sheet to follow.'}
+    ]},
+    {id:9,name:'Global Agro Ltd.',type:'Agri Export Corp.',ref:'VC/2025/C-009',advocate:'Adv. S. Verma',year:'2025-26',docs:[
+      {id:901,title:'International Export Contract',type:'Contract',ref:'VC/2025/CA-045',year:'2025-26',status:'Completed',compliance:'Compliant',priority:'Normal',issued:'2025-05-01',signed:'2025-07-01',effective:'2025-07-01',expiry:'2026-06-30',renewal:'2026-04-01',reviewed:'2025-07-01',noticedate:'',noticeperiod:'30 days',law:'FEMA / DGFT',jurisdiction:'DGFT & International',advocate:'Adv. S. Verma',counterparty:'Foreign Buyer',notes:'FOB terms, LC backed.'},
+      {id:902,title:'APEDA Compliance Certificate',type:'Compliance',ref:'VC/2024/COMP-020',year:'2024-25',status:'Expired',compliance:'Non-compliant',priority:'Urgent',issued:'2024-08-01',signed:'2024-09-01',effective:'2024-09-01',expiry:'2025-11-30',renewal:'',reviewed:'2025-08-01',noticedate:'2025-11-01',noticeperiod:'30 days',law:'APEDA Regulations',jurisdiction:'APEDA',advocate:'Adv. S. Verma',counterparty:'APEDA',notes:'Renewal not yet filed - URGENT.'},
+      {id:903,title:'Distributor NDA - Middle East',type:'NDA',ref:'VC/2025/NDA-030',year:'2025-26',status:'Completed',compliance:'Compliant',priority:'Normal',issued:'2025-04-10',signed:'2025-06-01',effective:'2025-06-01',expiry:'2027-05-31',renewal:'',reviewed:'2025-06-01',noticedate:'',noticeperiod:'30 days',law:'Laws of India',jurisdiction:'Delhi',advocate:'Adv. S. Verma',counterparty:'ME Distributor',notes:''}
+    ]},
+    {id:10,name:'Ananya Consultants',type:'Consultancy Firm',ref:'VC/2023/C-010',advocate:'Adv. D. Gupta',year:'2023-24',docs:[
+      {id:1001,title:'Consultancy Retainer Agreement',type:'Contract',ref:'VC/2023/CA-050',year:'2023-24',status:'Active',compliance:'Compliant',priority:'Normal',issued:'2023-04-01',signed:'2023-04-15',effective:'2023-04-15',expiry:'2026-03-31',renewal:'2025-12-01',reviewed:'2024-04-01',noticedate:'2025-11-01',noticeperiod:'45 days',law:'Laws of India',jurisdiction:'Delhi',advocate:'Adv. D. Gupta',counterparty:'Client Portfolio',notes:'Multi-year retainer.'},
+      {id:1002,title:'NDA - Client Portfolio A',type:'NDA',ref:'VC/2023/NDA-035',year:'2023-24',status:'Completed',compliance:'Compliant',priority:'Normal',issued:'2023-02-15',signed:'2023-03-01',effective:'2023-03-01',expiry:'2025-02-28',renewal:'',reviewed:'2023-09-01',noticedate:'',noticeperiod:'30 days',law:'Laws of India',jurisdiction:'Delhi',advocate:'Adv. D. Gupta',counterparty:'Client A',notes:'Expired - not renewed.'},
+      {id:1003,title:'NDA - Client Portfolio B',type:'NDA',ref:'VC/2025/NDA-036',year:'2025-26',status:'Pending',compliance:'N/A',priority:'Normal',issued:'2025-06-15',signed:'',effective:'',expiry:'',renewal:'',reviewed:'',noticedate:'',noticeperiod:'30 days',law:'Laws of India',jurisdiction:'Delhi',advocate:'Adv. D. Gupta',counterparty:'Client B',notes:'Awaiting draft review.'}
+    ]}
+  ];
+}
+
+
+// ── DELETE CLIENT ─────────────────────────────────────────────────────
+function delClient(cId){
+  var c=CLIENTS.find(function(x){return x.id===cId;});
+  if(!c)return;
+  var docCount=c.docs.length;
+  var msg=docCount>0?'Delete client "'+c.name+'" and all '+docCount+' document'+(docCount>1?'s':'')+' belonging to them? This cannot be undone.':'Delete client "'+c.name+'"? This cannot be undone.';
+  if(!confirm(msg))return;
+  CLIENTS=CLIENTS.filter(function(x){return x.id!==cId;});
+  openClients.delete(cId);
+  saveData();showToast('Client "'+c.name+'" deleted.');renderAll();
+}
+
+// ── SIGN OUT ──────────────────────────────────────────────────────────
+function doLogout(){
+  currentUser=null;currentRole=null;
+  // Close any open modals
+  ['docModal','clientModal','pwModal','fyModal'].forEach(id=>document.getElementById(id).classList.remove('open'));
+  document.getElementById('appScreen').style.display='none';
+  document.getElementById('loginScreen').style.display='flex';
+  document.getElementById('loginUser').value='';
+  document.getElementById('loginPass').value='';
+  document.getElementById('userBadge').innerHTML='&#128100; &#8212;';
+  document.getElementById('loginErr').classList.remove('show');
+}
+
+// ── FINANCIAL YEAR MODAL ──────────────────────────────────────────────
+function openAddYearModal(){
+  if(currentRole==='viewer'){showToast('View-only access.');return;}
+  document.getElementById('fy-input').value='';
+  var errEl=document.getElementById('fy-err');
+  errEl.style.display='none';errEl.textContent='';
+  var existing=getYears();
+  document.getElementById('fy-existing').innerHTML=existing.map(function(y){return '<span style="background:#EBF1FA;color:#183A6B;font-size:11px;padding:3px 10px;border-radius:3px;font-weight:500;display:inline-block">FY '+y+'</span>';}).join('');
+  document.getElementById('fyModal').classList.add('open');
+  setTimeout(function(){document.getElementById('fy-input').focus();},100);
+}
+function closeFyModal(){document.getElementById('fyModal').classList.remove('open');}
+function saveFy(){
+  var val=document.getElementById('fy-input').value.trim();
+  var errEl=document.getElementById('fy-err');
+  errEl.style.display='none';
+  if(!val){errEl.textContent='Please enter a financial year.';errEl.style.display='block';return;}
+  var pattern=/^\d{4}-\d{2}$/;
+  if(!pattern.test(val)){errEl.textContent='Format must be YYYY-YY e.g. 2026-27.';errEl.style.display='block';return;}
+  var parts=val.split('-');
+  var startY=parseInt(parts[0]);var endY=parseInt('20'+parts[1]);
+  if(endY!==startY+1){errEl.textContent='Year span must be consecutive e.g. 2026-27.';errEl.style.display='block';return;}
+  var existing=getYears();
+  if(existing.indexOf(val)>=0){errEl.textContent='FY '+val+' already exists.';errEl.style.display='block';return;}
+  openYears.add(val);
+  ['fd-year','fc-year'].forEach(function(id){
+    var sel=document.getElementById(id);
+    if(sel){
+      var opts=Array.from(sel.options).map(function(o){return o.value;});
+      if(opts.indexOf(val)<0){var opt=document.createElement('option');opt.value=val;opt.textContent=val;sel.appendChild(opt);}
+    }
+  });
+  closeFyModal();
+  showToast('FY '+val+' added. Assign clients and documents to it via the Add Client / Add Document forms.');
+  renderAll();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────
+CREDS   = loadCreds();
+CLIENTS = loadData();
+</script>
+</body>
+</html>
